@@ -1649,23 +1649,6 @@ const backdropLuminance = (() => {
 })();
 
 
-/* Redesign preview switch: flips html[data-redesign] between the current and
-   the new Beyond designing + footer, and remembers the choice. */
-(() => {
-  const sw = document.querySelector('.variant-switch');
-  if (!sw) return;
-  const buttons = [...sw.querySelectorAll('[data-set]')];
-  const show = (v) => {
-    root.dataset.redesign = v;
-    try { localStorage.setItem('redesign', v); } catch {}
-    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === v)));
-    // Sections that were hidden measure themselves again.
-    window.dispatchEvent(new Event('resize'));
-  };
-  buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.set)));
-  show(root.dataset.redesign === 'old' ? 'old' : 'new');
-})();
-
 /* [data-copy] links copy their text instead of opening the mail app. The
    cursor label reads "Copy" on hover and "Copied!" after a click; on touch
    screens the link's own text says "Copied!" for a moment. */

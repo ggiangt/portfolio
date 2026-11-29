@@ -17,12 +17,8 @@
       document.documentElement.classList.add('js-motion');
     }
   </script>
-  <script>
-    // Redesign preview: which version of Beyond designing + the footer to show.
-    document.documentElement.dataset.redesign = localStorage.getItem('redesign') || 'new';
-  </script>
   <link rel="stylesheet" href="site.css?v=9b1a20f6">
-  <link rel="stylesheet" href="styles.css?v=36545377">
+  <link rel="stylesheet" href="styles.css?v=6a7fc1cf">
 </head>
 <body class="home">
 
@@ -138,74 +134,9 @@
     </div>
   </section>
 
-  <section class="beyond" id="beyond" data-star-trail data-v="old">
-    <div class="beyond__stage" data-drag-stage>
-      <!-- An endless, tilted wall of work. site.js repeats these pieces to fill
-           the space, sizes them, and wraps them around as you drag. -->
-      <div class="beyond__canvas" data-drag-canvas>
-        <figure class="beyond__item" style="--ratio: 977 / 1024">
-          <img src="assets/home/b-mural.png" width="977" height="1024" alt="Giang sitting in front of her 17-foot mural at the University of Waterloo" loading="lazy" draggable="false">
-          <figcaption>My 17-feet digital art mural on display at the University of Waterloo</figcaption>
-        </figure>
-        <figure class="beyond__item" style="--ratio: 800 / 456">
-          <video muted loop playsinline preload="none" poster="assets/home/posters/b-symposium.jpg" aria-label="Footage from the Socratica Symposium">
-            <source src="assets/video/b-symposium.mp4" type="video/mp4">
-          </video>
-          <figcaption>Leading design for the world's greatest day of making</figcaption>
-        </figure>
-        <figure class="beyond__item" style="--ratio: 1024 / 576">
-          <img src="assets/home/b-happyhour.jpeg" width="1024" height="576" alt="Event graphics for Rootly's KubeCon happy hour" loading="lazy" draggable="false">
-        </figure>
-        <figure class="beyond__item" style="--ratio: 800 / 444">
-          <video muted loop playsinline preload="none" poster="assets/home/posters/b-col1.jpg" aria-label="An isometric illustration of Tokyo with travel photos popping up">
-            <source src="assets/video/b-col1.mp4" type="video/mp4">
-          </video>
-        </figure>
-        <figure class="beyond__item" style="--ratio: 720 / 776">
-          <video muted loop playsinline preload="none" poster="assets/home/posters/b-billboard.jpg" aria-label="A Rootly billboard playing in Times Square">
-            <source src="assets/video/b-billboard.mp4" type="video/mp4">
-          </video>
-          <figcaption>Designing a billboard for the New York Times Square!</figcaption>
-        </figure>
-        <figure class="beyond__item" style="--ratio: 1024 / 559">
-          <img src="assets/home/b-speaking.png" width="1024" height="559" alt="A stage with a giant collage of Giang's paintings projected behind it" loading="lazy" draggable="false">
-          <figcaption>Speaking in front of 3000+ people about my artistic journey</figcaption>
-        </figure>
-        <figure class="beyond__item" style="--ratio: 710 / 1024">
-          <img src="assets/home/b-isometric.png" width="710" height="1024" alt="Isometric painting of a Japanese street and temple" loading="lazy" draggable="false">
-        </figure>
-        <figure class="beyond__item" style="--ratio: 640 / 352">
-          <video muted loop playsinline preload="none" poster="assets/home/posters/b-interview.jpg" aria-label="Giang interviewed as Faculty of Arts Co-op Student of the Year">
-            <source src="assets/video/b-interview.mp4" type="video/mp4">
-          </video>
-        </figure>
-        <figure class="beyond__item" style="--ratio: 800 / 611">
-          <video muted loop playsinline preload="none" poster="assets/home/posters/b-col3.jpg" aria-label="Animated Rootly event invitations">
-            <source src="assets/video/b-col3.mp4" type="video/mp4">
-          </video>
-        </figure>
-        <figure class="beyond__item" style="--ratio: 1024 / 600">
-          <img src="assets/home/b-dragon.png" width="1024" height="600" alt="Swirling dragon painting in blues and golds" loading="lazy" draggable="false">
-        </figure>
-        <figure class="beyond__item" style="--ratio: 640 / 360">
-          <video muted loop playsinline preload="none" poster="assets/home/posters/b-handtracking.jpg" aria-label="A particle model reacting to hand movement">
-            <source src="assets/video/b-handtracking.mp4" type="video/mp4">
-          </video>
-          <figcaption>A hand-tracking 3D model, changing with distance and pressure</figcaption>
-        </figure>
-      </div>
-
-      <div class="beyond__head">
-        <h2>Beyond designing!</h2>
-        <p>From illustrating a 17-foot community mural, to creating a billboard for Times Square and painting endless canvases, my pursuit of creative excellence has carried me to extraordinary places</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Redesign: Beyond designing on a drafting grid, with four pieces of work
+  <!-- Beyond designing on a drafting grid, with four pieces of work
        nested together at the bottom and fading out into the page. -->
-  <section class="sketch" aria-labelledby="sketch-title" data-v="new">
+  <section class="sketch" aria-labelledby="sketch-title">
     <div class="sketch__inner">
       <header class="sketch__head">
         <h2 class="sketch__title" id="sketch-title">Beyond designing!</h2>
@@ -240,24 +171,9 @@
 </main>
 
 <footer class="site-footer">
-  <img data-v="old" class="site-footer__bg" src="assets/home/footer-bg.png" width="2048" height="912" alt="" loading="lazy">
-  <div class="site-footer__inner" data-v="old">
-    <div>
-      <ul class="site-footer__social">
-        <li><a href="https://www.instagram.com/giangtran_0901/" target="_blank" rel="noopener">INSTAGRAM</a></li>
-        <li><a href="https://www.linkedin.com/in/giang-tran0901/" target="_blank" rel="noopener">LINKEDIN</a></li>
-        <li><a href="https://x.com/giangtr0901" target="_blank" rel="noopener">TWITTER</a></li>
-      </ul>
-      <a class="pill" href="mailto:giangt.edu@gmail.com">Get in touch</a>
-    </div>
-    <div class="site-footer__cta">
-      <p class="site-footer__script">Got a vision?</p>
-      <p class="site-footer__connect">Let's connect!</p>
-    </div>
-  </div>
-  <!-- Redesign: a night sky that stays put while the page above scrolls up
+  <!-- A night sky that stays put while the page above scrolls up
        to reveal it. -->
-  <div class="nf" data-v="new" data-night>
+  <div class="nf" data-night>
     <img class="nf__bg" src="assets/home/footer-night.webp?v=2" width="1465" height="770" alt="" loading="lazy">
     <div class="nf__inner">
       <div class="nf__links">
@@ -279,12 +195,6 @@
   </div>
 </footer>
 
-<div class="variant-switch" role="group" aria-label="Preview the Beyond designing and footer redesign">
-  <span class="variant-switch__label">Beyond + footer</span>
-  <button type="button" data-set="old">Current</button>
-  <button type="button" data-set="new">New</button>
-</div>
-
-<script src="site.js?v=2b525ae3" defer></script>
+<script src="site.js?v=9791e136" defer></script>
 </body>
 </html>

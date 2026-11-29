@@ -472,46 +472,8 @@ a.work:focus-visible .work__title svg { transform: rotate(0deg) scale(.9); }
 }
 
 /* =====================================================================
-   Redesign preview: Beyond designing (sketchbook) + footer (night sky).
-   html[data-redesign] picks which version shows; the switch in the
-   corner flips it.
+   Beyond designing (sketchbook) + footer (night sky).
    ===================================================================== */
-html[data-redesign="new"] [data-v="old"],
-html:not([data-redesign="new"]) [data-v="new"] { display: none !important; }
-
-.variant-switch {
-  position: fixed;
-  left: 20px;
-  bottom: 20px;
-  z-index: 90;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 4px 4px 14px;
-  border: 1px solid rgba(2, 33, 97, .12);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .92);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 10px 30px -14px rgba(2, 33, 97, .45);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  color: var(--body);
-}
-.variant-switch__label { margin-right: 6px; }
-.variant-switch button {
-  padding: 7px 12px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  font: inherit;
-  color: var(--navy);
-  transition: background-color .2s, color .2s;
-}
-.variant-switch button[aria-pressed="true"] { background: var(--navy); color: #fff; }
-
 /* ---------- Beyond designing: a sketchbook page ---------- */
 .sketch {
   position: relative;
@@ -527,7 +489,7 @@ html:not([data-redesign="new"]) [data-v="new"] { display: none !important; }
   box-shadow: 0 40px 60px -40px rgba(2, 20, 60, .35);
 }
 /* The case studies above end in plain white too, so the two meet seamlessly. */
-html[data-redesign="new"] .works { background: #fff; }
+.works { background: #fff; }
 .sketch__inner {
   position: relative;
   padding-inline: max(20px, (100% - 1240px) / 2);
@@ -655,7 +617,7 @@ html[data-redesign="new"] .works { background: #fff; }
    page scrolls up off it like a card, revealing it (the margin under main
    makes the room). main carries the page colour and grain so the footer
    never shows through, except at the card's rounded bottom corners. */
-html[data-redesign="new"] .site-footer {
+.site-footer {
   position: fixed;
   left: 0;
   right: 0;
@@ -669,14 +631,14 @@ html[data-redesign="new"] .site-footer {
 /* The hero sits above the fixed footer too, so the footer can't show through
    it. Its white backing is a pseudo-element (not the hero's own background),
    so the cursor, menu and star stamps still read the blue sky as dark. */
-html[data-redesign="new"] .hero { z-index: 1; }
-html[data-redesign="new"] .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--page); pointer-events: none; }
-html[data-redesign="new"] main {
+.hero { z-index: 1; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--page); pointer-events: none; }
+main {
   position: relative;
   z-index: 1;
   margin-bottom: calc(var(--footer-h, 600px) - 36px);
 }
-html[data-redesign="new"] main::before {
+main::before {
   content: "";
   position: absolute;
   inset: 0 0 40px;
@@ -738,7 +700,7 @@ html[data-redesign="new"] main::before {
 }
 
 @media (max-width: 860px) {
-  html[data-redesign="new"] main { margin-bottom: calc(var(--footer-h, 560px) - 24px); }
+  main { margin-bottom: calc(var(--footer-h, 560px) - 24px); }
   .nf { padding-top: calc(24px + 48px); min-height: 0; }
   .nf__inner { flex-direction: column-reverse; gap: 36px; }
   .nf__cta { justify-items: start; }
