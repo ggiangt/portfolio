@@ -15,8 +15,11 @@
       document.documentElement.classList.add('js-reveal');
     }
   </script>
-  <link rel="stylesheet" href="../site.css?v=f18c7867">
-  <link rel="stylesheet" href="../case.css?v=cf5dae7b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@300&display=swap">
+  <link rel="stylesheet" href="../site.css?v=9b1a20f6">
+  <link rel="stylesheet" href="../case.css?v=0b0dab3e">
 </head>
 <body class="case theme-socratica">
 
@@ -24,8 +27,8 @@
   <a class="nav__logo" href="../" aria-label="Giang Tran, home"><img src="../assets/home/logo.png" width="228" height="208" alt=""></a>
   <div class="nav__links" id="nav-links">
     <a href="../#works" aria-current="page">Case studies</a>
-    <a href="../about-me/">About</a>
     <a href="../playground/">Playground</a>
+    <a href="../about-me/">About</a>
     <a href="https://drive.google.com/file/d/1SyA3VrIay-27mWClztjOkhmCMgIzXOL6/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
     <a class="nav__mail" href="mailto:giangt.edu@gmail.com">Get in touch</a>
   </div>
@@ -47,7 +50,7 @@
   <div class="hero hero--cover">
     <div class="container">
       <div class="hero__frame">
-        <img src="../assets/socratica/01.png" width="1050" height="788" alt="The Socratica community gathered for a group photo">
+        <img fetchpriority="high" src="../assets/socratica/01.png" width="1050" height="788" alt="The Socratica community gathered for a group photo">
       </div>
     </div>
   </div>
@@ -58,7 +61,7 @@
     <section id="introducing" data-toc="Introducing" class="section">
       <div class="split split--aside">
         <h2 class="heading">Introducing</h2>
-        <div class="titleblock">
+        <div class="titleblock titleblock--alt">
         <h3 class="title">The Socratica Symposium 2026 website!</h3>
       </div>
       </div>
@@ -86,19 +89,13 @@
 
     <!-- What is Socratica -->
     <section id="about" data-toc="What is Socratica?" class="section section--after-rule">
-      <div class="titleblock">
+      <div class="titleblock titleblock--alt">
         <p class="eyebrow">What is Socratica?</p>
         <h3 class="title">From Sunday co-working sessions to a global phenomenon</h3>
       </div>
-      <p class="body measure">Originating at the University of Waterloo around 2022, it began as a grassroots initiative where students met on Sundays for Pomodoro co-working sessions, snacks, and open demos. Since then, it has exploded into a global network with over 30 nodes worldwide.</p>
+      <p class="body body--ink measure">Originating at the University of Waterloo around 2022, it began as a grassroots initiative where students met on Sundays for Pomodoro co-working sessions, snacks, and open demos. Since then, it has exploded into a global network with over 30 nodes worldwide.</p>
       <img class="plate" src="../assets/socratica/06.png" width="2048" height="971" alt="A collage of Socratica sessions and crowds around the world" loading="lazy">
 
-      <p class="eyebrow eyebrow--soft">The impact</p>
-      <ul class="cards cards--plain">
-        <li class="card"><div><h4>A two-day regional takeover in Waterloo, Ontario</h4></div></li>
-        <li class="card"><div><h4>Elevated raw passion projects into a 3,000-person, multi-disciplinary exhibition</h4></div></li>
-        <li class="card"><div><h4>A unified design system scaling the scrappy, intimate ethos of Socratica to over 50 global chapters.</h4></div></li>
-      </ul>
     </section>
 
     <hr class="rule rule--spaced">
@@ -125,11 +122,11 @@
     </section>
 
     <section id="event" data-toc="Our own event" class="section">
-      <div class="titleblock">
+      <div class="titleblock titleblock--alt">
         <p class="eyebrow">An event, of our own</p>
         <h3 class="title">The Night at the Museum</h3>
       </div>
-      <div class="body prose measure">
+      <div class="body body--ink prose measure">
         <p>However, for me, the most memorable part was the three-day design sprint leading up to the Fall 2024 End of Term Event: A Night at the Socratica Museum.</p>
         <p>I singlehandedly designed all the visual assets for the event: posters, signage, nametags, demoer signs, tickets, IG post + stories, and more. It was a whirlwind of late nights, caffeine-fueled focus and rapid iteration, but with the support and feedback from my team, it was truly magical to see my designs come to life that one night.</p>
       </div>
@@ -146,11 +143,11 @@
 
     <!-- Symposium -->
     <section id="finale" data-toc="The finale" class="section section--after-rule">
-      <div class="titleblock titleblock--wide">
+      <div class="titleblock titleblock--wide titleblock--alt">
         <p class="eyebrow">End it with a bang!</p>
         <h3 class="title">Orchestrating an arena-scale exhibition for 3,000 builders.</h3>
       </div>
-      <div class="body prose measure">
+      <div class="body body--ink prose measure">
         <p>During my time with Socratica, I led a complex brand evolution: scaling the visual identity and orchestrating our flagship Symposium.</p>
         <p>From September 2025 to April 2026, my role shifted from designing the digital foundation to leading a team to build out the physical environment. We had to take the whimsical, painterly aesthetic of our digital identity and make it tangible for 3,000 attendees navigating a massive two-day festival.</p>
       </div>
@@ -167,7 +164,7 @@
         <img class="plate" src="../assets/socratica/17.png" width="1794" height="1460" alt="Media, host and demoer badges for the Symposium" loading="lazy">
       </div>
 
-      <div class="body prose measure">
+      <div class="body body--ink prose measure">
         <p>The result was more than just an event; it was a carefully curated environment built to inspire.</p>
         <p>By bringing these physical touchpoints to life, we established a unified visual identity that is now synonymous with the builder community, ultimately fostering a space where hundreds of young creatives felt entirely empowered to share their work.</p>
       </div>
@@ -205,6 +202,6 @@
   </div>
 </footer>
 
-<script src="../site.js?v=56c943f7" defer></script>
+<script src="../site.js?v=2b525ae3" defer></script>
 </body>
 </html>

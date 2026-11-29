@@ -15,8 +15,11 @@
       document.documentElement.classList.add('js-reveal');
     }
   </script>
-  <link rel="stylesheet" href="../site.css?v=f18c7867">
-  <link rel="stylesheet" href="../case.css?v=cf5dae7b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@300&display=swap">
+  <link rel="stylesheet" href="../site.css?v=9b1a20f6">
+  <link rel="stylesheet" href="../case.css?v=0b0dab3e">
 </head>
 <body class="case theme-kino">
 
@@ -24,8 +27,8 @@
   <a class="nav__logo" href="../" aria-label="Giang Tran, home"><img src="../assets/home/logo.png" width="228" height="208" alt=""></a>
   <div class="nav__links" id="nav-links">
     <a href="../#works" aria-current="page">Case studies</a>
-    <a href="../about-me/">About</a>
     <a href="../playground/">Playground</a>
+    <a href="../about-me/">About</a>
     <a href="https://drive.google.com/file/d/1SyA3VrIay-27mWClztjOkhmCMgIzXOL6/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
     <a class="nav__mail" href="mailto:giangt.edu@gmail.com">Get in touch</a>
   </div>
@@ -49,7 +52,7 @@
   <div class="hero hero--cover">
     <div class="container">
       <div class="hero__frame">
-        <img src="../assets/kino/01.png" width="1294" height="732" alt="Kino multicam view with four camera angles of a guitarist">
+        <img fetchpriority="high" src="../assets/kino/01.png" width="1294" height="732" alt="Kino multicam view with four camera angles of a guitarist">
       </div>
     </div>
   </div>
@@ -60,30 +63,29 @@
     <section id="overview" data-toc="Overview" class="section">
       <div class="split split--aside">
         <h2 class="heading">Overview</h2>
-        <div class="titleblock">
+        <div class="titleblock titleblock--end">
         <p class="eyebrow">At a glance</p>
         <h3 class="title">Kino is the new home for video editors</h3>
       </div>
       </div>
-      <p class="body measure">Backed by YCombinator and AI Grant, Kino is an AI video assistant that helps editors search and log footage using natural-language descriptions.</p>
 
       <figure>
-        <div class="panel panel--lilac showcase showcase--snug"><img src="../assets/kino/02.png" width="1461" height="861" alt="Kino’s existing interface: a searchable list of clips with transcripts" loading="lazy"></div>
-        <figcaption class="body caption">The look into the product interface</figcaption>
+        <div class="panel panel--lilac showcase showcase--flush"><img src="../assets/kino/02.png" width="1461" height="861" alt="Kino’s existing interface: a searchable list of clips with transcripts" loading="lazy"></div>
       </figure>
+      <p class="body">Backed by YCombinator and AI Grant, Kino is an AI video assistant that helps editors search and log footage using natural-language descriptions.</p>
     </section>
 
     <section id="problem" data-toc="The problem" class="section section--tight">
-      <div class="titleblock titleblock--wide">
+      <div class="titleblock titleblock--fill">
         <p class="eyebrow">The Problem</p>
         <h3 class="title">Today, traditional multicam editing forces filmmakers to mentally track dozens of disjointed clips &amp; massive file paths</h3>
       </div>
-      <p class="body measure">While the platform excelled at precise searches across transcripts and people detection, it faced a critical UX challenge when dealing with complex multicam shoots. My work was a 1-week exploratory design sprint to answer the question:</p>
+      <p class="body">While the platform excelled at precise searches across transcripts and people detection, it faced a critical UX challenge when dealing with complex multicam shoots. My work was a 1-week exploratory design sprint to answer the question:</p>
 
-      <div class="panel panel--midnight hmw hmw--solo">
+      <div class="panel panel--midnight hmw hmw--solo hmw--center">
         <div class="hmw__text">
           <p class="title on-dark-muted">How might we use AI to…</p>
-          <h3 class="title title--strong on-dark">create a simplified preview experience that helps filmmakers instantly visualize and connect multiple angles of the same scene?</h3>
+          <h3 class="title on-dark">create a simplified preview experience that helps filmmakers instantly visualize and connect multiple angles of the same scene?</h3>
         </div>
       </div>
     </section>
@@ -98,7 +100,7 @@
       </div>
 
       <figure>
-        <div class="panel panel--midnight showcase showcase--snug showcase--auto">
+        <div class="panel panel--midnight showcase showcase--flush showcase--auto">
           <img src="../assets/kino/03.png" width="2048" height="1231" alt="Node view linking related clips, alternate angles and B-roll" loading="lazy">
         </div>
         <figcaption class="figcap">
@@ -107,7 +109,7 @@
         </figcaption>
       </figure>
       <figure>
-        <div class="panel panel--midnight showcase showcase--snug showcase--auto">
+        <div class="panel panel--midnight showcase showcase--flush showcase--auto">
           <video data-autoplay muted loop playsinline preload="none" poster="../assets/kino/04-poster.jpg" style="aspect-ratio: 1940 / 1274"
                aria-label="Screen recording of the grid view playing several angles at once">
             <source src="../assets/kino/04.mp4" type="video/mp4">
@@ -119,7 +121,7 @@
         </figcaption>
       </figure>
       <figure>
-        <div class="panel panel--midnight showcase showcase--snug showcase--auto">
+        <div class="panel panel--midnight showcase showcase--flush showcase--auto" style="aspect-ratio: 1622 / 1278">
           <video data-autoplay muted loop playsinline preload="none" poster="../assets/kino/05-poster.jpg" style="aspect-ratio: 1622 / 1296"
                aria-label="Screen recording of the spatial angle map with cameras around a subject">
             <source src="../assets/kino/05.mp4" type="video/mp4">
@@ -138,10 +140,10 @@
     <section id="background" data-toc="Back to the start" class="section section--after-rule">
       <h2 class="heading">Let’s go back to the start</h2>
 
-      <div class="titleblock titleblock--wide">
+      <div class="titleblock titleblock--fill">
         <h3 class="title">What’s the experience of clicking a video and seeing that there are shots of the same scenes, from different angles?</h3>
       </div>
-      <p class="body measure">Videos in Kino should have “exotic” metadata fields, and ones that allow for more interesting, interactive UI than simply displaying a string. Specifically, what does a Multicam View look like? How do we access the full page version of this view?</p>
+      <p class="body">Videos in Kino should have “exotic” metadata fields, and ones that allow for more interesting, interactive UI than simply displaying a string. Specifically, what does a Multicam View look like? How do we access the full page version of this view?</p>
 
       <p class="eyebrow eyebrow--soft">Keeping in mind these constraints</p>
       <ul class="body bullets">
@@ -156,7 +158,7 @@
         <p class="eyebrow">Research</p>
         <h3 class="title">Investigate interaction patterns</h3>
       </div>
-      <p class="body measure">I studied how other video/photo editing products handle metadata - collecting standout interaction patterns, common pitfalls to avoid, and “delightful but useful” ideas worth borrowing. I broke down why each pattern works, where it breaks at scale, and how to adapt the best ideas to constraints and user goals.</p>
+      <p class="body">I studied how other video/photo editing products handle metadata - collecting standout interaction patterns, common pitfalls to avoid, and “delightful but useful” ideas worth borrowing. I broke down why each pattern works, where it breaks at scale, and how to adapt the best ideas to constraints and user goals.</p>
       <div class="panel panel--grey showcase showcase--snug"><img src="../assets/kino/06.jpg" width="2048" height="1644" alt="A research board of metadata patterns from other editing tools" loading="lazy"></div>
     </section>
 
@@ -165,7 +167,7 @@
         <p class="eyebrow">Pain points</p>
         <h3 class="title">Designing for extreme data density</h3>
       </div>
-      <div class="body prose measure">
+      <div class="body prose">
         <p>Multicam editing produces massive amounts of complex data. We had to support up to 10 simultaneous angles per scene, accommodate incredibly long file paths, and fit the UI seamlessly into both a full-page view and the right-hand Inspector panel.</p>
         <p>As a result, the UI must adapt to the editor’s current task, not just display raw footage. Through user research, I observed 2 main mental models that editors usually think in</p>
       </div>
@@ -188,7 +190,7 @@
 
     <!-- AI companion -->
     <section id="experience" data-toc="The experience" class="section section--after-rule">
-      <div class="titleblock">
+      <div class="titleblock titleblock--alt">
         <p class="eyebrow">Augmenting the current experience</p>
         <h3 class="title">AI as an editing companion</h3>
       </div>
@@ -256,6 +258,6 @@
   </div>
 </footer>
 
-<script src="../site.js?v=56c943f7" defer></script>
+<script src="../site.js?v=2b525ae3" defer></script>
 </body>
 </html>

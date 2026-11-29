@@ -63,12 +63,20 @@ const backdropLuminance = (() => {
 
   const setOpen = (open) => {
     nav.classList.toggle('is-open', open);
+    root.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
   };
   toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
   nav.querySelectorAll('.nav__links a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
-  document.addEventListener('click', (e) => { if (!nav.contains(e.target)) setOpen(false); });
+  // A tap outside the open menu just closes it (it doesn't also open
+  // whatever was under the finger).
+  document.addEventListener('click', (e) => {
+    if (!nav.classList.contains('is-open') || nav.contains(e.target)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    setOpen(false);
+  }, true);
 })();
 
 // Pinned menu: the logo stays on the left and the links on the right. Once the
@@ -920,15 +928,6 @@ const backdropLuminance = (() => {
   nav.className = 'toc';
   nav.setAttribute('aria-label', 'On this page');
 
-  const toggle = document.createElement('button');
-  toggle.type = 'button';
-  toggle.className = 'toc__toggle';
-  toggle.setAttribute('aria-expanded', 'false');
-  toggle.innerHTML =
-    '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M1.5 3.5h11M1.5 7h11M1.5 10.5h7"/></svg>' +
-    '<span class="visually-hidden">On this page: </span><span class="toc__current"></span>';
-  const current = toggle.querySelector('.toc__current');
-
   const list = document.createElement('ol');
   list.className = 'toc__list';
   const links = sections.map((section) => {
@@ -941,22 +940,13 @@ const backdropLuminance = (() => {
     return link;
   });
 
-  nav.append(toggle, list);
+  nav.append(list);
   main.before(nav);
   root.classList.add('has-toc');
-
-  const setOpen = (open) => {
-    nav.classList.toggle('is-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-  };
-  toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
-  document.addEventListener('click', (e) => { if (!nav.contains(e.target)) setOpen(false); });
 
   links.forEach((link, i) => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
-      setOpen(false);
       sections[i].scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
       history.replaceState(null, '', link.hash);
     });
@@ -983,7 +973,6 @@ const backdropLuminance = (() => {
         if (i === index) link.setAttribute('aria-current', 'true');
         else link.removeAttribute('aria-current');
       });
-      current.textContent = sections[index].dataset.toc;
     }
 
     // On wide screens the menu sits still, level with where the cover image
@@ -997,7 +986,6 @@ const backdropLuminance = (() => {
     // Always there, except over the footer.
     const shown = !(footer && footer.getBoundingClientRect().top < h * 0.85);
     nav.classList.toggle('is-shown', shown);
-    if (!shown) setOpen(false);
   };
   const queue = () => {
     if (queued) return;
@@ -1022,7 +1010,10 @@ const backdropLuminance = (() => {
   spark.innerHTML = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5Q13.4 10.6 22.5 12Q13.4 13.4 12 22.5Q10.6 13.4 1.5 12Q10.6 10.6 12 1.5Z"/></svg>'
     + '<span class="cursor-sparkle__label">See project</span>';
   document.body.append(spark);
+  const label = spark.querySelector('.cursor-sparkle__label');
   root.classList.add('has-sparkle');
+  // A label that changes while hovered (e.g. "Copy" → "Copied!") updates live.
+  document.addEventListener('cursorlabel', (e) => { label.textContent = e.detail; });
 
   const clickable = 'a, button, [role="button"], label, summary, select, input, textarea, .pill, .pile img.is-focus';
   let queued = false;
@@ -1041,8 +1032,12 @@ const backdropLuminance = (() => {
     const inCanvas = !!(t && t.closest('.beyond__stage'));
     spark.classList.toggle('is-shown', !inCanvas);
     spark.classList.toggle('is-hovering', !!(t && t.closest(clickable)));
-    // Case study cards also get a "See project" label (not the coming-soon one).
-    spark.classList.toggle('is-project', !!(t && t.closest('a.work')));
+    // Case study cards get a "See project" label (not the coming-soon one);
+    // anything with data-cursor-label gets its own words.
+    const labelled = t && t.closest('a.work, [data-cursor-label]');
+    if (labelled) label.textContent = labelled.dataset.cursorLabel || 'See project';
+    spark.classList.toggle('is-project', !!labelled);
+    spark.classList.toggle('is-light', !!(labelled && labelled.closest('.site-footer')));
     if (!queued) { queued = true; setTimeout(() => requestAnimationFrame(check), 60); }
   }, { passive: true });
   document.addEventListener('pointerout', (e) => { if (!e.relatedTarget) spark.classList.remove('is-shown'); });
@@ -1299,5 +1294,470 @@ const backdropLuminance = (() => {
     build();
     size();
     refresh();
+  });
+})();
+
+/* Big numbers count up from zero the first time they scroll into view
+   ("$3,000,000+" runs up to its value, keeping its prefix and suffix). */
+(() => {
+  const nums = document.querySelectorAll('.stat__num');
+  if (!nums.length || reduceMotion || !('IntersectionObserver' in window)) return;
+
+  const fmt = new Intl.NumberFormat('en-US');
+  const items = [...nums].map((el) => {
+    const m = el.textContent.trim().match(/^(\D*)([\d,]+(?:\.\d+)?)(.*)$/);
+    if (!m) return null;
+    const target = parseFloat(m[2].replace(/,/g, ''));
+    const decimals = (m[2].split('.')[1] || '').length;
+    const show = (v) => {
+      el.textContent = m[1] + (decimals ? v.toFixed(decimals) : fmt.format(Math.round(v))) + m[3];
+    };
+    el.setAttribute('aria-label', el.textContent.trim()); // screen readers get the final value
+    show(0);
+    return { el, target, show };
+  }).filter(Boolean);
+
+  const run = ({ el, target, show }) => {
+    const delay = 250; // let the card fade in first
+    const duration = 1400;
+    const start = performance.now() + delay;
+    const tick = (now) => {
+      const t = Math.min(1, Math.max(0, (now - start) / duration));
+      show(target * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      const item = items.find((i) => i.el === entry.target);
+      if (item) run(item);
+    });
+  }, { threshold: 0.6 });
+  items.forEach(({ el }) => observer.observe(el));
+})();
+
+/* Playground experiments and the homepage's Beyond designing pictures:
+   clicking one opens it large over the page. Arrows (on screen or on the
+   keyboard) step through the rest; Escape or a click outside the piece
+   closes it. */
+(() => {
+  const tiles = [...document.querySelectorAll('.play-tile, .sketch__pic')];
+  if (!tiles.length) return;
+
+  const arrow = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const box = document.createElement('div');
+  box.className = 'lightbox';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', 'Experiment');
+  box.innerHTML =
+    '<button class="lightbox__close" type="button" aria-label="Close">×</button>' +
+    `<button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous">${arrow('M15 5l-7 7 7 7')}</button>` +
+    `<button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next">${arrow('M9 5l7 7-7 7')}</button>` +
+    '<figure class="lightbox__figure"></figure>';
+  document.body.append(box);
+  const holder = box.querySelector('.lightbox__figure');
+  const closeBtn = box.querySelector('.lightbox__close');
+  const titleOf = (tile) => (tile.querySelector('figcaption em') || tile.querySelector('figcaption'))?.textContent || '';
+  let index = -1;
+  let list = tiles; // the tiles the current filter shows
+
+  const show = (i) => {
+    index = (i + list.length) % list.length;
+    const tile = list[index];
+    holder.querySelector('video')?.pause();
+    holder.replaceChildren();
+    const img = tile.querySelector('img');
+    const video = tile.querySelector('video');
+    let media;
+    if (video) {
+      media = document.createElement('video');
+      media.src = video.querySelector('source')?.src || video.currentSrc;
+      media.poster = video.poster;
+      media.muted = true;
+      media.loop = true;
+      media.playsInline = true;
+      media.controls = true;
+      media.setAttribute('aria-label', video.getAttribute('aria-label') || '');
+      if (!reduceMotion) media.autoplay = true;
+    } else if (img) {
+      media = document.createElement('img');
+      media.src = img.currentSrc || img.src;
+      media.alt = img.alt;
+    }
+    if (media) holder.append(media);
+    const text = titleOf(tile);
+    if (text) {
+      const cap = document.createElement('figcaption');
+      cap.className = 'lightbox__caption';
+      cap.textContent = text;
+      holder.append(cap);
+    }
+  };
+
+  const open = (tile) => {
+    list = tiles.filter((t) => !t.hidden);
+    show(list.indexOf(tile));
+    box.classList.add('is-open');
+    document.documentElement.style.overflow = 'hidden';
+    closeBtn.focus({ preventScroll: true });
+  };
+  const close = () => {
+    if (!box.classList.contains('is-open')) return;
+    box.classList.remove('is-open');
+    document.documentElement.style.overflow = '';
+    holder.querySelector('video')?.pause();
+    list[index]?.focus({ preventScroll: true });
+  };
+
+  tiles.forEach((tile) => {
+    tile.tabIndex = 0;
+    tile.setAttribute('role', 'button');
+    tile.setAttribute('aria-label', `Open ${titleOf(tile) || 'experiment'}`);
+    tile.addEventListener('click', () => open(tile));
+    tile.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(tile); }
+    });
+  });
+
+  box.querySelector('.lightbox__nav--prev').addEventListener('click', () => show(index - 1));
+  box.querySelector('.lightbox__nav--next').addEventListener('click', () => show(index + 1));
+  closeBtn.addEventListener('click', close);
+  box.addEventListener('click', (e) => { if (!e.target.closest('img, video, button')) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (!box.classList.contains('is-open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(index - 1);
+    else if (e.key === 'ArrowRight') show(index + 1);
+  });
+})();
+
+/* Playground gallery. Filters show one kind of experiment at a time; the
+   showing tiles are dealt into columns, each to the currently shortest one
+   (by each piece's aspect ratio), so the masonry reads left to right. */
+(() => {
+  const play = document.querySelector('.play');
+  const grid = play?.querySelector('.play-grid');
+  if (!grid) return;
+  const tiles = [...grid.querySelectorAll('.play-tile')];
+
+  // Height of a tile per unit of column width, from its media's proportions.
+  const ratio = (tile) => {
+    const img = tile.querySelector('img');
+    if (img) return (+img.getAttribute('height') || 1) / (+img.getAttribute('width') || 1);
+    const m = (tile.querySelector('video')?.style.aspectRatio || '').match(/([\d.]+)\s*\/\s*([\d.]+)/);
+    return m ? m[2] / m[1] : 0.75;
+  };
+  const GAP = 8;      // between columns (pages.css)
+  const BELOW = 61;   // a caption plus the gap under it, in px (pages.css)
+  const TAIL = 8;     // how many of the last tiles to place by trying every option
+  const MAX_FILL = .35; // the most a last piece may grow, as a share of its height
+
+  let cols = 0;
+  const deal = () => {
+    cols = parseInt(getComputedStyle(grid).getPropertyValue('--cols'), 10) || 3;
+    const width = (grid.clientWidth - GAP * (cols - 1)) / cols;
+    const height = (t) => width * ratio(t) + BELOW;
+    const shown = tiles.filter((t) => !t.hidden);
+    const lists = Array.from({ length: cols }, () => []);
+    const heights = new Array(cols).fill(0);
+    const put = (t, i) => { lists[i].push(t); heights[i] += height(t); };
+
+    // In order, each to the shortest column...
+    const k = cols > 1 ? Math.min(TAIL, shown.length) : 0;
+    shown.slice(0, shown.length - k).forEach((t) => put(t, heights.indexOf(Math.min(...heights))));
+    // ...except the last few, which go wherever leaves the columns most even.
+    const tail = shown.slice(shown.length - k);
+    let best = 0, bestSpread = Infinity;
+    for (let code = 0; code < cols ** tail.length; code++) {
+      const hs = heights.slice();
+      for (let j = 0, c = code; j < tail.length; j++, c = Math.floor(c / cols)) hs[c % cols] += height(tail[j]);
+      const spread = Math.max(...hs) - Math.min(...hs);
+      if (spread < bestSpread - 0.5) { bestSpread = spread; best = code; }
+    }
+    for (let j = 0, c = best; j < tail.length; j++, c = Math.floor(c / cols)) put(tail[j], c % cols);
+
+    // The last piece in each column stretches (cropping a little) so the
+    // bottoms line up, unless that would crop it by too much.
+    tiles.forEach((t) => t.classList.remove('is-fill'));
+    if (cols > 1) {
+      const tallest = Math.max(...heights);
+      lists.forEach((list, i) => {
+        const last = list[list.length - 1];
+        if (last && tallest - heights[i] <= width * ratio(last) * MAX_FILL) last.classList.add('is-fill');
+      });
+    }
+
+    const columns = lists.map((list) => {
+      const col = document.createElement('div');
+      col.className = 'play-col';
+      col.append(...list);
+      return col;
+    });
+    // Hidden tiles stay in the grid (in the first column) so nothing is lost.
+    columns[0].append(...tiles.filter((t) => t.hidden));
+    grid.replaceChildren(...columns);
+    grid.classList.add('is-dealt');
+  };
+
+  // Filters
+  const buttons = [...play.querySelectorAll('[data-filter]')];
+  const filter = (kind) => {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === kind)));
+    tiles.forEach((t) => { t.hidden = kind !== 'all' && t.dataset.category !== kind; });
+    deal();
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => filter(b.dataset.filter)));
+
+  deal();
+  window.addEventListener('resize', () => {
+    const next = parseInt(getComputedStyle(grid).getPropertyValue('--cols'), 10) || 3;
+    if (next !== cols) deal();
+  });
+})();
+
+/* Tell the page grain how tall the footer is, so it can fade out just above it. */
+(() => {
+  const footer = document.querySelector('.site-footer');
+  if (!footer) return;
+  const set = () => document.documentElement.style.setProperty('--footer-h', `${footer.offsetHeight}px`);
+  set();
+  if ('ResizeObserver' in window) new ResizeObserver(set).observe(footer);
+})();
+
+/* About: the polaroid can be picked up and moved anywhere. While held it
+   lifts and tilts a little with the direction it's dragged in; let go and it
+   settles where it lands. */
+(() => {
+  const card = document.querySelector('.polaroid');
+  if (!card) return;
+  const rest = parseFloat(getComputedStyle(card).getPropertyValue('--r')) || 4; // its resting tilt from the CSS
+  let x = 0, y = 0, startX = 0, startY = 0, lastX = 0, tilt = 0, id = null;
+
+  const apply = (r) => {
+    card.style.setProperty('--x', `${x}px`);
+    card.style.setProperty('--y', `${y}px`);
+    card.style.setProperty('--r', `${r}deg`);
+  };
+
+  card.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    id = e.pointerId;
+    startX = e.clientX - x;
+    startY = e.clientY - y;
+    lastX = e.clientX;
+    tilt = 0;
+    card.classList.add('is-held');
+    try { card.setPointerCapture(id); } catch {} // keeps the drag going off the card
+  });
+
+  card.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== id) return;
+    x = e.clientX - startX;
+    y = e.clientY - startY;
+    // Lean into the drag: horizontal speed eases the tilt, capped at 8deg.
+    tilt += ((e.clientX - lastX) * 0.6 - tilt) * 0.25;
+    tilt = Math.max(-8, Math.min(8, tilt));
+    lastX = e.clientX;
+    apply(rest + tilt);
+  });
+
+  const drop = (e) => {
+    if (e.pointerId !== id) return;
+    id = null;
+    card.classList.remove('is-held');
+    apply(rest);
+  };
+  card.addEventListener('pointerup', drop);
+  card.addEventListener('pointercancel', drop);
+})();
+
+/* About headline: [data-scramble] text decodes like code. It runs once when
+   the headline first comes into view, and again each time it's hovered:
+   letters flicker through code glyphs and settle left to right. */
+(() => {
+  const els = document.querySelectorAll('[data-scramble]');
+  if (!els.length) return;
+  const GLYPHS = '01<>/{}[]=+*#$%&;:_\\|~^';
+  const pick = () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+
+  els.forEach(async (el) => {
+    const text = el.textContent;
+    const heading = el.closest('h1, h2, h3');
+    if (heading && !heading.hasAttribute('aria-label')) heading.setAttribute('aria-label', heading.textContent.trim());
+    if (reduceMotion) return;
+    await document.fonts.ready;
+
+    // Split into words (kept whole across line breaks) and letters with fixed widths.
+    el.textContent = '';
+    const chars = [];
+    text.split(/(\s+)/).forEach((part) => {
+      if (/^\s+$/.test(part)) { el.append(part); return; }
+      const word = document.createElement('span');
+      word.className = 'scramble__word';
+      [...part].forEach((c) => {
+        const s = document.createElement('span');
+        s.className = 'scramble__char';
+        s.textContent = c;
+        word.append(s);
+        chars.push({ s, c });
+      });
+      el.append(word);
+    });
+    const fix = () => chars.forEach(({ s }) => { s.style.width = ''; s.style.width = `${s.getBoundingClientRect().width}px`; });
+    fix();
+    window.addEventListener('resize', fix);
+
+    let running = false;
+    const run = () => {
+      if (running) return;
+      running = true;
+      const duration = 1100;
+      const start = performance.now();
+      const settle = chars.map((_, i) => (i / chars.length) * duration * 0.75 + Math.random() * duration * 0.25);
+      let last = 0;
+      const tick = (now) => {
+        const t = now - start;
+        const swap = now - last > 55;
+        if (swap) last = now;
+        let done = true;
+        chars.forEach(({ s, c }, i) => {
+          if (t >= settle[i]) {
+            if (s.classList.contains('is-glitch')) { s.textContent = c; s.classList.remove('is-glitch'); }
+          } else {
+            done = false;
+            if (swap) { s.textContent = pick(); s.classList.add('is-glitch'); }
+          }
+        });
+        if (done) { running = false; return; }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    new IntersectionObserver(([entry], obs) => {
+      if (!entry.isIntersecting) return;
+      obs.disconnect();
+      setTimeout(run, 500);
+    }, { threshold: 0.6 }).observe(el);
+    el.addEventListener('mouseenter', run);
+  });
+})();
+
+
+/* Redesign preview switch: flips html[data-redesign] between the current and
+   the new Beyond designing + footer, and remembers the choice. */
+(() => {
+  const sw = document.querySelector('.variant-switch');
+  if (!sw) return;
+  const buttons = [...sw.querySelectorAll('[data-set]')];
+  const show = (v) => {
+    root.dataset.redesign = v;
+    try { localStorage.setItem('redesign', v); } catch {}
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === v)));
+    // Sections that were hidden measure themselves again.
+    window.dispatchEvent(new Event('resize'));
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.set)));
+  show(root.dataset.redesign === 'old' ? 'old' : 'new');
+})();
+
+/* [data-copy] links copy their text instead of opening the mail app. The
+   cursor label reads "Copy" on hover and "Copied!" after a click; on touch
+   screens the link's own text says "Copied!" for a moment. */
+(() => {
+  document.querySelectorAll('[data-copy]').forEach((link) => {
+    const status = link.parentElement.querySelector('[data-copy-status]');
+    const text = link.textContent;
+    let timer = 0;
+    const say = (words) => {
+      link.dataset.cursorLabel = words;
+      document.dispatchEvent(new CustomEvent('cursorlabel', { detail: words }));
+    };
+    link.addEventListener('click', async (e) => {
+      if (!navigator.clipboard) return; // no clipboard: fall back to the mail link
+      e.preventDefault();
+      try { await navigator.clipboard.writeText(link.dataset.copy); } catch { window.location.href = link.href; return; }
+      say('Copied!');
+      if (status) status.textContent = 'Email address copied';
+      if (!root.classList.contains('has-sparkle')) {
+        link.textContent = 'Copied!';
+        clearTimeout(timer);
+        timer = setTimeout(() => { link.textContent = text; }, 1600);
+      }
+    });
+    link.addEventListener('pointerleave', () => {
+      link.dataset.cursorLabel = 'Copy';
+      if (status) status.textContent = '';
+    });
+  });
+})();
+
+/* Beyond designing title: written out by hand. The heading is rebuilt as SVG
+   text (one tspan per letter, two lines if it doesn't fit), and when it
+   scrolls into view each letter's outline is traced in, left to right. */
+(() => {
+  const title = document.querySelector('.sketch__title');
+  if (!title) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const words = title.textContent.trim().split(/\s+/);
+  title.setAttribute('aria-label', words.join(' '));
+
+  const build = () => {
+    const fs = parseFloat(getComputedStyle(title).fontSize);
+    const avail = title.clientWidth;
+    const make = (lines) => {
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('aria-hidden', 'true');
+      const text = document.createElementNS(NS, 'text');
+      text.setAttribute('font-size', fs);
+      let i = 0;
+      lines.forEach((line, n) => {
+        const row = document.createElementNS(NS, 'tspan');
+        row.setAttribute('x', 0);
+        row.setAttribute('y', n * fs * 0.95);
+        [...line].forEach((ch) => {
+          const t = document.createElementNS(NS, 'tspan');
+          t.textContent = ch;
+          if (ch.trim()) t.setAttribute('style', `--i:${i++}; --len:${Math.round(fs * 7)}px`);
+          row.append(t);
+        });
+        text.append(row);
+      });
+      svg.append(text);
+      title.replaceChildren(svg);
+      return { svg, box: text.getBBox() };
+    };
+    let { svg, box } = make([words.join(' ')]);
+    if (box.width > avail && words.length > 1) ({ svg, box } = make(words));
+    const pad = 4;
+    svg.setAttribute('viewBox', `${box.x - pad} ${box.y - pad} ${box.width + pad * 2} ${box.height + pad * 2}`);
+    svg.setAttribute('width', box.width + pad * 2);
+    svg.setAttribute('height', box.height + pad * 2);
+    svg.style.margin = `0 0 0 ${-pad}px`;
+  };
+
+  document.fonts.ready.then(() => {
+    build();
+    if (reduceMotion || !('IntersectionObserver' in window)) { title.classList.add('is-written'); return; }
+    title.classList.add('is-ready');
+    let width = window.innerWidth;
+    window.addEventListener('resize', () => {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      build();
+    });
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      title.classList.add('is-writing');
+      const letters = title.querySelectorAll('tspan[style]').length;
+      setTimeout(() => title.classList.add('is-written'), 1400 + letters * 85 + 100);
+    }, { threshold: 0.5 });
+    io.observe(title);
   });
 })();

@@ -17,8 +17,12 @@
       document.documentElement.classList.add('js-motion');
     }
   </script>
-  <link rel="stylesheet" href="site.css?v=f18c7867">
-  <link rel="stylesheet" href="styles.css?v=c6fcc322">
+  <script>
+    // Redesign preview: which version of Beyond designing + the footer to show.
+    document.documentElement.dataset.redesign = localStorage.getItem('redesign') || 'new';
+  </script>
+  <link rel="stylesheet" href="site.css?v=9b1a20f6">
+  <link rel="stylesheet" href="styles.css?v=36545377">
 </head>
 <body class="home">
 
@@ -39,8 +43,8 @@
   <a class="nav__logo" href="./" aria-label="Giang Tran, home"><img src="assets/home/logo.png" width="228" height="208" alt=""></a>
   <div class="nav__links" id="nav-links">
     <a href="#works">Case studies</a>
-    <a href="about-me/">About</a>
     <a href="playground/">Playground</a>
+    <a href="about-me/">About</a>
     <a href="https://drive.google.com/file/d/1SyA3VrIay-27mWClztjOkhmCMgIzXOL6/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
     <a class="nav__mail" href="mailto:giangt.edu@gmail.com">Get in touch</a>
   </div>
@@ -109,7 +113,7 @@
           <ul class="tags"><li>Consumer UI</li><li>iOS &amp; Web</li></ul>
         </a>
         <a class="work" href="kinoai/">
-          <div class="work__media"><img src="assets/home/cover-kino.png" width="1294" height="844" alt="Kino's multicam editing interface showing four camera angles" loading="lazy"></div>
+          <div class="work__media"><video data-autoplay muted loop playsinline preload="metadata" poster="assets/home/posters/cover-kino.jpg" aria-label="Kino's grid view playing several camera angles at once"><source src="assets/video/cover-kino.mp4" type="video/mp4"></video></div>
           <h2 class="work__title">Kino AI <svg><use href="#i-arrow"/></svg></h2>
           <p class="work__desc">Reimagining how editors navigate multicam footage and AI-first metadata</p>
           <ul class="tags"><li>AI-native</li><li>Proof of Concept</li></ul>
@@ -123,18 +127,18 @@
           <p class="work__desc">A dynamic &amp; scalable visual identity for a rapidly expanding, multi-city maker collective</p>
           <ul class="tags"><li>Brand Identity</li><li>Art &amp; Tech</li></ul>
         </a>
-        <div class="work work--soon">
+        <a class="work" href="totalis/">
           <div class="work__media"><img src="assets/home/cover-totalis.png" width="2048" height="1427" alt="Totalis: a glowing doorway standing in a field of flowers at night" loading="lazy"></div>
           <h2 class="work__title">Totalis <svg><use href="#i-arrow"/></svg></h2>
           <p class="work__desc">Designing the next primitive for prediction markets</p>
           <ul class="tags"><li>Fintech</li><li>UX Strategy</li><li>Emerging Tech</li></ul>
-        </div>
+        </a>
       </div>
 
     </div>
   </section>
 
-  <section class="beyond" id="beyond" data-star-trail>
+  <section class="beyond" id="beyond" data-star-trail data-v="old">
     <div class="beyond__stage" data-drag-stage>
       <!-- An endless, tilted wall of work. site.js repeats these pieces to fill
            the space, sizes them, and wraps them around as you drag. -->
@@ -198,11 +202,46 @@
 
     </div>
   </section>
+
+  <!-- Redesign: Beyond designing on a drafting grid, with four pieces of work
+       nested together at the bottom and fading out into the page. -->
+  <section class="sketch" aria-labelledby="sketch-title" data-v="new">
+    <div class="sketch__inner">
+      <header class="sketch__head">
+        <h2 class="sketch__title" id="sketch-title">Beyond designing!</h2>
+        <p>From illustrating a 17-foot community mural, to creating a billboard for Times Square and painting endless canvases, my pursuit of creative excellence has carried me to extraordinary places</p>
+      </header>
+      <div class="sketch__scroll">
+        <div class="sketch__stage">
+          <figure class="sketch__pic" style="--x:0; --y:60; --w:370; --ratio:720/776; --r:-3deg">
+            <video muted loop playsinline preload="none" data-autoplay poster="assets/home/posters/b-billboard.jpg" aria-label="A Rootly billboard playing in Times Square"><source src="assets/video/b-billboard.mp4" type="video/mp4"></video>
+            <figcaption>A billboard in Times Square</figcaption>
+          </figure>
+          <figure class="sketch__pic" style="--x:880; --y:-30; --w:350; --ratio:977/1024; --r:3deg">
+            <img src="assets/home/b-mural.png" width="977" height="1024" alt="Giang sitting in front of her 17-foot mural at the University of Waterloo" loading="lazy" draggable="false">
+            <figcaption>My 17-foot mural at the University of Waterloo</figcaption>
+          </figure>
+          <figure class="sketch__pic" style="--x:470; --y:0; --w:410; --ratio:640/352; --r:2deg">
+            <video muted loop playsinline preload="none" data-autoplay poster="assets/home/posters/b-interview.jpg" aria-label="Giang interviewed as Faculty of Arts Co-op Student of the Year"><source src="assets/video/b-interview.mp4" type="video/mp4"></video>
+            <figcaption>Named Faculty of Arts Co-op Student of the Year</figcaption>
+          </figure>
+          <figure class="sketch__pic" style="--x:220; --y:150; --w:480; --ratio:1024/559; --r:-1deg">
+            <img src="assets/home/b-speaking.png" width="1024" height="559" alt="A stage with a giant collage of Giang's paintings projected behind it" loading="lazy" draggable="false">
+            <figcaption>Speaking to 3000+ people about my art</figcaption>
+          </figure>
+          <figure class="sketch__pic" style="--x:620; --y:170; --w:490; --ratio:800/456; --r:1deg">
+            <video muted loop playsinline preload="none" data-autoplay poster="assets/home/posters/b-symposium.jpg" aria-label="Footage from the Socratica Symposium"><source src="assets/video/b-symposium.mp4" type="video/mp4"></video>
+            <figcaption>Leading design for the Socratica Symposium</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
-  <img class="site-footer__bg" src="assets/home/footer-bg.png" width="2048" height="912" alt="" loading="lazy">
-  <div class="site-footer__inner">
+  <img data-v="old" class="site-footer__bg" src="assets/home/footer-bg.png" width="2048" height="912" alt="" loading="lazy">
+  <div class="site-footer__inner" data-v="old">
     <div>
       <ul class="site-footer__social">
         <li><a href="https://www.instagram.com/giangtran_0901/" target="_blank" rel="noopener">INSTAGRAM</a></li>
@@ -216,8 +255,36 @@
       <p class="site-footer__connect">Let's connect!</p>
     </div>
   </div>
+  <!-- Redesign: a night sky that stays put while the page above scrolls up
+       to reveal it. -->
+  <div class="nf" data-v="new" data-night>
+    <img class="nf__bg" src="assets/home/footer-night.webp?v=2" width="1465" height="770" alt="" loading="lazy">
+    <div class="nf__inner">
+      <div class="nf__links">
+        <ul>
+          <li><a href="mailto:giangt.edu@gmail.com" data-copy="giangt.edu@gmail.com" data-cursor-label="Copy">Email</a><span class="visually-hidden" aria-live="polite" data-copy-status></span></li>
+          <li><a href="https://www.linkedin.com/in/giang-tran0901/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+        <ul>
+          <li><a href="https://x.com/giangtr0901" target="_blank" rel="noopener">Twitter</a></li>
+          <li><a href="https://www.instagram.com/giangtran_0901/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+      <a class="nf__cta" href="mailto:giangt.edu@gmail.com">
+        <span class="nf__script">Got a vision?</span>
+        <span class="nf__connect">Let's connect!</span>
+      </a>
+    </div>
+    <p class="nf__note">Created with love &amp; lots of Vietnamese iced coffee</p>
+  </div>
 </footer>
 
-<script src="site.js?v=56c943f7" defer></script>
+<div class="variant-switch" role="group" aria-label="Preview the Beyond designing and footer redesign">
+  <span class="variant-switch__label">Beyond + footer</span>
+  <button type="button" data-set="old">Current</button>
+  <button type="button" data-set="new">New</button>
+</div>
+
+<script src="site.js?v=2b525ae3" defer></script>
 </body>
 </html>

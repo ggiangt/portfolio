@@ -8,14 +8,15 @@
   <link rel="icon" type="image/png" href="../assets/home/logo.png">
   <link rel="preload" href="../assets/fonts/PPMori-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/PPEiko-Thin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/PPEiko-LightItalic.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     // Turn on scroll reveals only when they can actually run, so content is never left hidden.
     if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('js-on');
     }
   </script>
-  <link rel="stylesheet" href="../site.css?v=f18c7867">
-  <link rel="stylesheet" href="../pages.css?v=8ec52931">
+  <link rel="stylesheet" href="../site.css?v=9b1a20f6">
+  <link rel="stylesheet" href="../pages.css?v=5c587906">
 </head>
 <body class="page page--about">
 
@@ -23,8 +24,8 @@
   <a class="nav__logo" href="../" aria-label="Giang Tran, home"><img src="../assets/home/logo.png" width="228" height="208" alt=""></a>
   <div class="nav__links" id="nav-links">
     <a href="../#works">Case studies</a>
-    <a href="../about-me/" aria-current="page">About</a>
     <a href="../playground/">Playground</a>
+    <a href="../about-me/" aria-current="page">About</a>
     <a href="https://drive.google.com/file/d/1SyA3VrIay-27mWClztjOkhmCMgIzXOL6/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
     <a class="nav__mail" href="mailto:giangt.edu@gmail.com">Get in touch</a>
   </div>
@@ -32,24 +33,26 @@
 </nav>
 
 <main>
-  <section class="about-intro wrap">
-    <div>
-      <h1 class="headline">I’m a product designer with a strong visual eye and a creative mind, working at the heart of deeply technical products ✩₊˚.⋆☾</h1>
-      <div class="about-intro__cols">
-        <div>
-          <p>Hi, I'm Giang! I've been a creator-builder since I was a kid, whether making architectural models out of milk cartons and cardboards at 5 or tinkering with design softwares at 13.</p>
-          <p>At 16, I moved across the world alone from Vietnam to British Columbia in pursuit of a stronger artistic education. That leap of faith shaped how I see the world, approach new problems, and find meaning in making.</p>
-        </div>
-        <div>
-          <p>Currently studying Design &amp; Business at the University of Waterloo, I tackle ambiguous problems for teams at every stage, from early-stage ventures to enterprise-scale companies</p>
-          <p>My work is guided by intention, human connection and a touch of whimsical, to make the ordinary extraordinary.</p>
-        </div>
-      </div>
-      <p class="note"><strong>P.S Seeking Winter &amp; Summer 27' internships!</strong> Please reach out if you're looking for someone with high bar of craft, attention to detail and grit to excel at any ambitious challenge in a high-growth environment.</p>
-    </div>
+  <section class="about-hero grid">
+    <h1 class="about-hero__title">
+      <span>Driven by <em>passion</em>, fueled by</span>
+      <span><em>curiosity</em> and grounded in the</span>
+      <span class="about-hero__last"><em>pursuit of excellence</em></span>
+    </h1>
+  </section>
+
+  <section class="about-intro grid">
     <figure class="polaroid">
       <img src="../assets/about/04.jpg" width="1100" height="1062" alt="Giang standing on coastal rocks with a camera">
     </figure>
+    <div class="about-intro__bio">
+      <p class="about-intro__hi">Hi, I'm Giang! I've been a creator-builder since I was a kid, whether making architectural models out of milk cartons and cardboards at 5 or tinkering with design softwares at 13.</p>
+      <p>At 16, I moved across the world alone from Vietnam to British Columbia in pursuit of a stronger artistic education. That leap of faith shaped how I see the world, approach new problems, and find meaning in making.</p>
+    </div>
+    <div class="about-intro__bio">
+      <p>Currently studying Design &amp; Business at the University of Waterloo, I tackle ambiguous problems for teams at every stage, from early-stage ventures to enterprise-scale companies</p>
+      <p>My work is guided by intention, human connection and a touch of whimsical, to make the ordinary extraordinary.</p>
+    </div>
   </section>
 
   <div class="ticker" aria-label="Photos with friends and communities">
@@ -75,7 +78,7 @@
   </div>
 
   <section class="cares">
-    <div class="cares__inner wrap">
+    <div class="cares__inner grid">
       <div>
         <h2>Things that I really care about</h2>
         <ul class="cares__list" data-cares>
@@ -136,6 +139,6 @@
   </div>
 </footer>
 
-<script src="../site.js?v=56c943f7" defer></script>
+<script src="../site.js?v=2b525ae3" defer></script>
 </body>
 </html>

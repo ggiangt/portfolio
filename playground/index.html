@@ -14,8 +14,8 @@
       document.documentElement.classList.add('js-on');
     }
   </script>
-  <link rel="stylesheet" href="../site.css?v=f18c7867">
-  <link rel="stylesheet" href="../pages.css?v=8ec52931">
+  <link rel="stylesheet" href="../site.css?v=9b1a20f6">
+  <link rel="stylesheet" href="../pages.css?v=5c587906">
 </head>
 <body class="page page--playground">
 
@@ -23,8 +23,8 @@
   <a class="nav__logo" href="../" aria-label="Giang Tran, home"><img src="../assets/home/logo.png" width="228" height="208" alt=""></a>
   <div class="nav__links" id="nav-links">
     <a href="../#works">Case studies</a>
-    <a href="../about-me/">About</a>
     <a href="../playground/" aria-current="page">Playground</a>
+    <a href="../about-me/">About</a>
     <a href="https://drive.google.com/file/d/1SyA3VrIay-27mWClztjOkhmCMgIzXOL6/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
     <a class="nav__mail" href="mailto:giangt.edu@gmail.com">Get in touch</a>
   </div>
@@ -32,63 +32,135 @@
 </nav>
 
 <main>
-  <section class="play-intro wrap">
+  <section class="play grid">
     <div class="play-intro__copy">
       <h1 class="headline">I lose sleep thinking about and creating stunning visuals assets with elements of play</h1>
-      <p>I (TRY TO) POST OFTEN ON <a href="https://x.com/giangtr0901" target="_blank" rel="noopener">X</a>!</p>
+      <p>I (try to) post often on <a href="https://x.com/giangtr0901" target="_blank" rel="noopener">X</a>!</p>
+    </div>
+
+    <div class="play-filters" role="group" aria-label="Filter experiments">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="paintings" aria-pressed="false">Paintings</button>
+      <button type="button" data-filter="interactions" aria-pressed="false">Interactions</button>
+      <button type="button" data-filter="graphics" aria-pressed="false">Graphics</button>
+    </div>
+
+    <div class="play-grid">
+      <figure class="play-tile" data-category="paintings">
+        <div class="play-tile__media"><img src="../assets/playground/18.jpg" width="1170" height="855" alt="A painting of crashing green and white waves under a stormy sky" loading="lazy"></div>
+        <figcaption class="play-tile__cap"><em>Stormy Seas</em><span>Spring 2022</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="paintings">
+        <div class="play-tile__media"><img src="../assets/playground/17.jpg" width="1125" height="1500" alt="A painting of an airplane window looking out over swirling colourful clouds and fields" loading="lazy"></div>
+        <figcaption class="play-tile__cap"><em>Arriving Home</em><span>Spring 2023</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="interactions">
+        <div class="play-tile__media"><video data-autoplay muted loop playsinline preload="none" poster="../assets/playground/01-poster.jpg" style="aspect-ratio: 640 / 472" aria-label="Grow a flower garden"><source src="../assets/playground/01.mp4" type="video/mp4"></video></div>
+        <figcaption class="play-tile__cap"><em>Grow a flower garden</em><span>2026/Experiment</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="interactions">
+        <div class="play-tile__media"><video data-autoplay muted loop playsinline preload="none" poster="../assets/playground/28-poster.jpg" style="aspect-ratio: 2560 / 1440" aria-label="A phone app that turns uploaded photos into an isometric Tokyo scene"><source src="../assets/playground/28.mp4" type="video/mp4"></video></div>
+        <figcaption class="play-tile__cap"><em>Travel diorama</em><span>2026/concept</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="paintings">
+        <div class="play-tile__media"><img src="../assets/playground/14.jpg" width="781" height="2000" alt="A tall painting of an alpine valley under a bright, cloudy sky, with wildflowers in the foreground" loading="lazy"></div>
+        <figcaption class="play-tile__cap"><em>Memories</em><span>2021/Acrylics on canvas</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="graphics">
+        <div class="play-tile__media"><img src="../assets/playground/26.jpg" width="2000" height="2000" alt="Socratica and Ramp cards on an ingredient-ordering screen, with a blue cloud mascot" loading="lazy"></div>
+        <figcaption class="play-tile__cap"><em>Custom illustrations</em><span>2026/Socratica x Ramp</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="paintings">
+        <div class="play-tile__media"><img src="../assets/playground/15.jpg" width="1500" height="1210" alt="A painting of pink lotus flowers against a glowing pink, gold and blue background" loading="lazy"></div>
+        <figcaption class="play-tile__cap"><em>Lotus for Mom</em><span>2021/Acrylics on canvas</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="paintings">
+        <div class="play-tile__media"><img src="../assets/playground/16.jpg" width="1500" height="1199" alt="A painting of a sunset breaking through clouds over the sea and a dark headland" loading="lazy"></div>
+        <figcaption class="play-tile__cap"><em>Sunset Ablaze</em><span>Winter 2022</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="paintings">
+        <div class="play-tile__media"><img src="../assets/playground/13.webp" width="1435" height="2000" alt="A digital painting of a sunlit cathedral interior with water and rocks across the floor" loading="lazy"></div>
+        <figcaption class="play-tile__cap"><em>Celestial Lights</em><span>2024/Digital illustration</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="paintings">
+        <div class="play-tile__media"><img src="../assets/playground/19.jpg" width="1010" height="1500" alt="A watercolour of pink lotus flowers and leaves against a blue wash" loading="lazy"></div>
+        <figcaption class="play-tile__cap"><em>Lotus in Watercolor</em><span>Fall 2021</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="paintings">
+        <div class="play-tile__media"><img src="../assets/playground/20.jpg" width="1500" height="1188" alt="A painting of a waterfall plunging into misty water under a blue sky" loading="lazy"></div>
+        <figcaption class="play-tile__cap"><em>Niagara Falls</em><span>2022/Acrylics</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="paintings">
+        <div class="play-tile__media"><img src="../assets/playground/21.jpg" width="1500" height="992" alt="A painting of terraced rice fields under a bright sunburst" loading="lazy"></div>
+        <figcaption class="play-tile__cap"><em>Rice meadows</em><span>2021/Poster color</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="paintings">
+        <div class="play-tile__media"><img src="../assets/playground/22.jpg" width="1252" height="1500" alt="A painting of a dragon in a fiery sky above a temple on a rock" loading="lazy"></div>
+        <figcaption class="play-tile__cap"><em>Title</em><span>Caption coming soon</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="paintings">
+        <div class="play-tile__media"><img src="../assets/playground/23.jpg" width="1500" height="1130" alt="A painting of a vivid sunset over a rocky shoreline" loading="lazy"></div>
+        <figcaption class="play-tile__cap"><em>Coastal Beams</em><span>Summer 2023</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="paintings">
+        <div class="play-tile__media"><img src="../assets/playground/24.jpg" width="1500" height="1205" alt="A painting looking up a spiral stone well toward a colourful sky" loading="lazy"></div>
+        <figcaption class="play-tile__cap"><em>Wishing Well</em><span>Summer 2023</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="paintings">
+        <div class="play-tile__media"><img src="../assets/playground/25.jpg" width="2000" height="1386" alt="A watercolour of a pagoda and temple gate reflected in a lake at sunset, beside white carnations and paints" loading="lazy"></div>
+        <figcaption class="play-tile__cap"><em>Tran Quoc Pagoda</em><span>Summer 2023/Watercolor</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="interactions">
+        <div class="play-tile__media"><video data-autoplay muted loop playsinline preload="none" poster="../assets/playground/27-poster.jpg" style="aspect-ratio: 2594 / 1440" aria-label="An isometric Tokyo scene with photos dealt onto it"><source src="../assets/playground/27.mp4" type="video/mp4"></video></div>
+        <figcaption class="play-tile__cap"><em>Travel Diorama, Japan</em><span>Summer 2026</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="graphics">
+        <div class="play-tile__media"><img src="../assets/playground/02.png" width="1080" height="1080" alt="The Symposium event graphics" loading="lazy"></div>
+        <figcaption class="play-tile__cap"><em>The Symposium</em><span>2024/Graphics</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="interactions">
+        <div class="play-tile__media"><video data-autoplay muted loop playsinline preload="none" poster="../assets/playground/03-poster.jpg" style="aspect-ratio: 2136 / 1440" aria-label="Shaders/Under the sea"><source src="../assets/playground/03.mp4" type="video/mp4"></video></div>
+        <figcaption class="play-tile__cap"><em>Under the sea in WebGL</em><span>2026/Project</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="paintings">
+        <div class="play-tile__media"><img src="../assets/playground/04.jpeg" width="1400" height="1400" alt="A tribute to San Francisco" loading="lazy"></div>
+        <figcaption class="play-tile__cap"><em>A tribute to San Francisco</em><span>2025/Collage</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="interactions">
+        <div class="play-tile__media"><video data-autoplay muted loop playsinline preload="none" poster="../assets/playground/05-poster.jpg" style="aspect-ratio: 1440 / 1080" aria-label="Writing in liquid glass"><source src="../assets/playground/05.mp4" type="video/mp4"></video></div>
+        <figcaption class="play-tile__cap"><em>Writing in liquid glass</em><span>2026/Project</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="interactions">
+        <div class="play-tile__media"><img src="../assets/playground/06.png" width="1440" height="949" alt="Socratica website" loading="lazy"></div>
+        <figcaption class="play-tile__cap"><em>Socratica website</em><span>Website</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="graphics">
+        <div class="play-tile__media"><img src="../assets/playground/07.jpeg" width="1400" height="564" alt="Comet Redesign" loading="lazy"></div>
+        <figcaption class="play-tile__cap"><em>Comet Redesign</em><span>2025/Concept</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="graphics">
+        <div class="play-tile__media"><img src="../assets/playground/08.png" width="2048" height="1566" alt="AWS re:Invent/Rootly" loading="lazy"></div>
+        <figcaption class="play-tile__cap"><em>AWS re:Invent/Rootly</em><span>Event graphics</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="graphics">
+        <div class="play-tile__media"><img src="../assets/playground/09.png" width="1316" height="740" alt="Toronto Society" loading="lazy"></div>
+        <figcaption class="play-tile__cap"><em>Toronto Society</em><span>Visual identity</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="graphics">
+        <div class="play-tile__media"><img src="../assets/playground/10.png" width="2048" height="1152" alt="Cards" loading="lazy"></div>
+        <figcaption class="play-tile__cap"><em>Cards</em><span>2025</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="graphics">
+        <div class="play-tile__media"><img src="../assets/playground/11.jpeg" width="1400" height="1330" alt="Business cards" loading="lazy"></div>
+        <figcaption class="play-tile__cap"><em>Business cards</em><span>2025</span></figcaption>
+      </figure>
+      <figure class="play-tile" data-category="graphics">
+        <div class="play-tile__media"><img src="../assets/playground/12.png" width="709" height="709" alt="Lighting experimentation" loading="lazy"></div>
+        <figcaption class="play-tile__cap"><em>Lighting experimentation</em><span>2025</span></figcaption>
+      </figure>
     </div>
   </section>
 
-  <div class="play-grid">
-    <figure class="play-tile">
-      <figcaption>Grow a flower garden</figcaption>
-      <div class="play-tile__media"><video data-autoplay muted loop playsinline preload="none" poster="../assets/playground/01-poster.jpg" style="aspect-ratio: 640 / 472" aria-label="Grow a flower garden"><source src="../assets/playground/01.mp4" type="video/mp4"></video></div>
-    </figure>
-    <figure class="play-tile">
-      <figcaption>Symposium 24'</figcaption>
-      <div class="play-tile__media"><img src="../assets/playground/02.png" width="1080" height="1080" alt="Symposium 24'" loading="lazy"></div>
-    </figure>
-    <figure class="play-tile">
-      <figcaption>Shaders/Under the sea</figcaption>
-      <div class="play-tile__media"><video data-autoplay muted loop playsinline preload="none" poster="../assets/playground/03-poster.jpg" style="aspect-ratio: 2136 / 1440" aria-label="Shaders/Under the sea"><source src="../assets/playground/03.mp4" type="video/mp4"></video></div>
-    </figure>
-    <figure class="play-tile">
-      <figcaption>A tribute to San Francisco</figcaption>
-      <div class="play-tile__media"><img src="../assets/playground/04.jpeg" width="1400" height="1400" alt="A tribute to San Francisco" loading="lazy"></div>
-    </figure>
-    <figure class="play-tile">
-      <figcaption>Writing in liquid glass</figcaption>
-      <div class="play-tile__media"><video data-autoplay muted loop playsinline preload="none" poster="../assets/playground/05-poster.jpg" style="aspect-ratio: 1440 / 1080" aria-label="Writing in liquid glass"><source src="../assets/playground/05.mp4" type="video/mp4"></video></div>
-    </figure>
-    <figure class="play-tile">
-      <figcaption>Socratica website</figcaption>
-      <div class="play-tile__media"><img src="../assets/playground/06.png" width="1440" height="949" alt="Socratica website" loading="lazy"></div>
-    </figure>
-    <figure class="play-tile">
-      <figcaption>Comet Redesign</figcaption>
-      <div class="play-tile__media"><img src="../assets/playground/07.jpeg" width="1400" height="564" alt="Comet Redesign" loading="lazy"></div>
-    </figure>
-    <figure class="play-tile">
-      <figcaption>AWS re:Invent/Rootly</figcaption>
-      <div class="play-tile__media"><img src="../assets/playground/08.png" width="2048" height="1566" alt="AWS re:Invent/Rootly" loading="lazy"></div>
-    </figure>
-    <figure class="play-tile">
-      <figcaption>Toronto Society</figcaption>
-      <div class="play-tile__media"><img src="../assets/playground/09.png" width="1316" height="740" alt="Toronto Society" loading="lazy"></div>
-    </figure>
-    <figure class="play-tile">
-      <figcaption>Cards</figcaption>
-      <div class="play-tile__media"><img src="../assets/playground/10.png" width="2048" height="1152" alt="Cards" loading="lazy"></div>
-    </figure>
-    <figure class="play-tile">
-      <figcaption>Business cards</figcaption>
-      <div class="play-tile__media"><img src="../assets/playground/11.jpeg" width="1400" height="1330" alt="Business cards" loading="lazy"></div>
-    </figure>
-    <figure class="play-tile">
-      <figcaption>Lighting experimentation</figcaption>
-      <div class="play-tile__media"><img src="../assets/playground/12.png" width="709" height="709" alt="Lighting experimentation" loading="lazy"></div>
-    </figure>
-  </div>
 </main>
 
 <footer class="site-footer">
@@ -109,6 +181,6 @@
   </div>
 </footer>
 
-<script src="../site.js?v=56c943f7" defer></script>
+<script src="../site.js?v=2b525ae3" defer></script>
 </body>
 </html>

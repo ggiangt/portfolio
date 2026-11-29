@@ -9,7 +9,7 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: #fff;
+  background: var(--page);
   color: var(--navy);
   font-family: var(--font-sans);
   font-weight: 400;
@@ -421,71 +421,8 @@ a.work:focus-visible .work__title svg { transform: rotate(0deg) scale(.9); }
 @media (min-width: 900px) { .beyond__head h2 { white-space: nowrap; } }
 .beyond__head p { max-width: 300px; font-weight: 300; font-size: 16px; line-height: 1.2; letter-spacing: -.01em; color: var(--body); }
 
-/* Lightbox: a clicked piece opens large over the page. */
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  place-items: center;
-  padding: 6vh 5vw;
-  background: rgba(6, 14, 40, .72);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .3s, visibility .3s;
-}
-.lightbox.is-open { opacity: 1; visibility: visible; }
-.lightbox__figure {
-  display: grid;
-  justify-items: center;
-  gap: 16px;
-  max-width: min(1100px, 100%);
-  margin: 0;
-  transform: scale(.94);
-  transition: transform .35s cubic-bezier(.2, .7, .2, 1);
-}
-.lightbox.is-open .lightbox__figure { transform: none; }
-.lightbox__figure img,
-.lightbox__figure video {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 78vh;
-  border-radius: 10px;
-  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .6);
-}
-.lightbox__caption {
-  max-width: 60ch;
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.4;
-  text-align: center;
-  color: #fff;
-}
-.lightbox__close {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, .14);
-  color: #fff;
-  font-size: 26px;
-  line-height: 1;
-  cursor: pointer;
-}
-.lightbox__close:hover { background: rgba(255, 255, 255, .26); }
 @media (prefers-reduced-motion: reduce) {
-  .lightbox, .lightbox__figure, .beyond__item figcaption { transition: none; }
+  .beyond__item figcaption { transition: none; }
 }
 
 /* ---------- Scroll reveals ---------- */
@@ -532,4 +469,280 @@ a.work:focus-visible .work__title svg { transform: rotate(0deg) scale(.9); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .work__media::after, .work__title svg { transition: none; }
+}
+
+/* =====================================================================
+   Redesign preview: Beyond designing (sketchbook) + footer (night sky).
+   html[data-redesign] picks which version shows; the switch in the
+   corner flips it.
+   ===================================================================== */
+html[data-redesign="new"] [data-v="old"],
+html:not([data-redesign="new"]) [data-v="new"] { display: none !important; }
+
+.variant-switch {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 4px 4px 14px;
+  border: 1px solid rgba(2, 33, 97, .12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px -14px rgba(2, 33, 97, .45);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--body);
+}
+.variant-switch__label { margin-right: 6px; }
+.variant-switch button {
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  color: var(--navy);
+  transition: background-color .2s, color .2s;
+}
+.variant-switch button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+
+/* ---------- Beyond designing: a sketchbook page ---------- */
+.sketch {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  padding: 120px 0 0;
+  border-radius: 0 0 36px 36px;
+  background-color: #fff;
+  /* Uneven, faint drafting lines, stretched to the section. */
+  background-image: url("assets/home/beyond-grid.webp");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  box-shadow: 0 40px 60px -40px rgba(2, 20, 60, .35);
+}
+/* The case studies above end in plain white too, so the two meet seamlessly. */
+html[data-redesign="new"] .works { background: #fff; }
+.sketch__inner {
+  position: relative;
+  padding-inline: max(20px, (100% - 1240px) / 2);
+}
+.sketch__head { position: relative; z-index: 1; }
+.sketch__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(56px, 8.4vw, 124px);
+  line-height: .95;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: .35px #3238af;
+  paint-order: stroke;
+}
+/* Handwriting (site.js): the title is redrawn as SVG text, one letter at a
+   time, each outline traced in as if by pen when the section comes into view. */
+.sketch__title svg { display: block; overflow: visible; }
+.sketch__title text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -.035em;
+  fill: none;
+  stroke: #3238af;
+  stroke-width: .35px;
+}
+.sketch__title.is-ready tspan[style] { stroke-dasharray: var(--len) var(--len); stroke-dashoffset: var(--len); }
+.sketch__title.is-writing tspan[style] { animation: sketch-write 1.4s cubic-bezier(.5, .1, .3, 1) forwards; animation-delay: calc(var(--i) * 85ms); }
+.sketch__title.is-written tspan[style] { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+@keyframes sketch-write { to { stroke-dashoffset: 0; } }
+/* Five grid columns wide (three lines), balanced so no line ends on a lone word. */
+.sketch__head p {
+  max-width: calc((100% - 11 * 21px) / 12 * 5 + 4 * 21px);
+  margin: 18px 0 0;
+  text-wrap: balance;
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+  color: var(--body);
+}
+
+/* The stage: a fixed 1240 × 480 drawing space that scales with the page.
+   Pictures sit at --x/--y/--w in those units. */
+.sketch__scroll { margin-top: 24px; }
+.sketch__stage {
+  position: relative;
+  aspect-ratio: 1240 / 480;
+  container-type: inline-size;
+}
+.sketch__pic {
+  position: absolute;
+  left: calc(var(--x) / 1240 * 100%);
+  top: calc(var(--y) / 480 * 100%);
+  z-index: 2;
+  width: calc(var(--w) / 1240 * 100%);
+  aspect-ratio: var(--ratio);
+  margin: 0;
+  padding: .55cqw;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(2, 33, 97, .12), 0 22px 40px -24px rgba(2, 33, 97, .5);
+  transform: rotate(var(--r));
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s;
+}
+/* The pile fades into white at the bottom of the card. */
+.sketch__stage::after {
+  content: "";
+  position: absolute;
+  inset: auto -20px 0;
+  z-index: 20;
+  height: 48%;
+  background: linear-gradient(rgba(255, 255, 255, 0), #fff 88%);
+  pointer-events: none;
+}
+.sketch__pic img,
+.sketch__pic video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* On hover the picture straightens and lifts with a soft shadow, and its
+   caption appears just above it (clear of the white fade below). */
+.sketch__pic { cursor: zoom-in; }
+.sketch__pic figcaption {
+  position: absolute;
+  left: 2px;
+  bottom: calc(100% + 8px);
+  width: max-content;
+  white-space: nowrap;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 6px 16px -8px rgba(2, 33, 97, .35);
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--navy);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .25s, transform .25s;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .sketch__pic:hover { z-index: 10; transform: rotate(0deg) scale(1.03); box-shadow: 0 1px 2px rgba(2, 33, 97, .12), 0 30px 50px -24px rgba(2, 33, 97, .55); }
+  .sketch__pic:hover figcaption { opacity: 1; transform: none; }
+}
+.sketch__pic:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+
+@media (max-width: 860px) {
+  .sketch { padding: 80px 0 0; border-radius: 0 0 24px 24px; }
+  .sketch__title { white-space: normal; font-size: 56px; }
+  .sketch__head p { max-width: 420px; }
+  /* The drawing keeps its size; swipe sideways to see all of it. */
+  .sketch__scroll { margin: 24px -20px 0; padding: 0 20px 20px; overflow-x: auto; scrollbar-width: none; }
+  .sketch__scroll::-webkit-scrollbar { display: none; }
+  .sketch__stage { width: 900px; }
+}
+
+/* ---------- Footer: night sky ---------- */
+/* The footer stays fixed at the bottom of the window, under the page. The
+   page scrolls up off it like a card, revealing it (the margin under main
+   makes the room). main carries the page colour and grain so the footer
+   never shows through, except at the card's rounded bottom corners. */
+html[data-redesign="new"] .site-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  background: #0b1fa8;
+}
+/* The hero sits above the fixed footer too, so the footer can't show through
+   it. Its white backing is a pseudo-element (not the hero's own background),
+   so the cursor, menu and star stamps still read the blue sky as dark. */
+html[data-redesign="new"] .hero { z-index: 1; }
+html[data-redesign="new"] .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--page); pointer-events: none; }
+html[data-redesign="new"] main {
+  position: relative;
+  z-index: 1;
+  margin-bottom: calc(var(--footer-h, 600px) - 36px);
+}
+html[data-redesign="new"] main::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 40px;
+  z-index: -1;
+  background: var(--grain) 0 0 / 200px 200px, var(--page);
+  pointer-events: none;
+}
+.nf {
+  position: relative;
+  /* Kept short: never more than about half the window. */
+  min-height: min(clamp(340px, 28vw, 420px), 50vh);
+  padding: calc(36px + clamp(40px, 4.5vw, 64px)) max(20px, (100% - 1240px) / 2) 32px;
+  display: flex;
+  flex-direction: column;
+}
+.nf__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.nf__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+}
+.nf__links { display: flex; gap: clamp(60px, 13vw, 170px); }
+.nf__links ul { margin: 0; padding: 0; list-style: none; }
+.nf__links a {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  color: #fff;
+  text-decoration: none;
+}
+.nf__cta { display: grid; justify-items: end; color: #fff; text-decoration: none; }
+.nf__script {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 42px;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+.nf__connect { font-weight: 300; font-size: 25px; line-height: 1; letter-spacing: -.03em; }
+.nf__note {
+  margin: auto 0 0;
+  padding-top: 40px;
+  font-weight: 300;
+  font-size: 15px;
+  letter-spacing: -.01em;
+  color: rgba(255, 255, 255, .55);
+}
+
+@media (max-width: 860px) {
+  html[data-redesign="new"] main { margin-bottom: calc(var(--footer-h, 560px) - 24px); }
+  .nf { padding-top: calc(24px + 48px); min-height: 0; }
+  .nf__inner { flex-direction: column-reverse; gap: 36px; }
+  .nf__cta { justify-items: start; }
+  .nf__script { font-size: 36px; line-height: 1.2; }
+  .nf__connect { margin-top: 8px; }
+  .nf__links { gap: 64px; }
 }

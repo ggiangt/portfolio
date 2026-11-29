@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Totalis · Case study</title>
+  <meta name="description" content="Designing the next primitives for trading on anything.">
+  <link rel="icon" type="image/png" href="../assets/home/logo.png">
+  <link rel="preload" href="../assets/fonts/PPMori-Book.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/PPMori-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/PPEiko-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Turn on scroll reveals only when they can actually run, so content is never left hidden.
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-reveal');
+    }
+  </script>
+  <link rel="stylesheet" href="../site.css?v=9b1a20f6">
+  <link rel="stylesheet" href="../case.css?v=0b0dab3e">
+</head>
+<body class="case theme-totalis">
+
+<nav class="nav" aria-label="Main">
+  <a class="nav__logo" href="../" aria-label="Giang Tran, home"><img src="../assets/home/logo.png" width="228" height="208" alt=""></a>
+  <div class="nav__links" id="nav-links">
+    <a href="../#works" aria-current="page">Case studies</a>
+    <a href="../playground/">Playground</a>
+    <a href="../about-me/">About</a>
+    <a href="https://drive.google.com/file/d/1SyA3VrIay-27mWClztjOkhmCMgIzXOL6/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+    <a class="nav__mail" href="mailto:giangt.edu@gmail.com">Get in touch</a>
+  </div>
+  <button class="nav__toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+</nav>
+
+<header class="masthead container">
+  <div class="masthead__title">
+    <h1 class="display">Totalis</h1>
+    <p class="lede">Designing the next primitives for trading on anything</p>
+  </div>
+  <dl class="meta">
+    <div><dt>Role</dt><dd>Contract Product Designer</dd></div>
+    <div><dt>Timeline</dt><dd>Jan – May 2026</dd></div>
+    <div><dt>Members</dt><dd>1 Designer, 1 Design Advisor, CEO + CTO</dd></div>
+  </dl>
+</header>
+
+<main>
+
+  <div class="hero hero--cover">
+    <div class="container">
+      <div class="hero__frame">
+        <img fetchpriority="high" src="../assets/totalis/01.png" width="1771" height="990" alt="The Totalis Build Parlay screen with two legs in the parlay slip, over an orange data pattern">
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- Overview -->
+    <section id="overview" data-toc="Overview" class="section">
+      <div class="split split--aside">
+        <h2 class="heading">Overview</h2>
+        <div class="titleblock titleblock--fill">
+          <p class="eyebrow">What is Totalis?</p>
+          <h3 class="title">Trading the whole thesis</h3>
+        </div>
+      </div>
+      <p class="body">Totalis is a Y Combinator–backed startup building a derivatives and parlay layer for prediction markets.</p>
+      <p class="body">Prediction markets are growing rapidly, but trading remains largely limited to individual outcomes. Totalis introduces a new layer of financial primitives, starting with parlays that let users combine multiple outcomes into a single position.</p>
+
+      <div class="panel panel--midnight hmw hmw--solo">
+        <div class="hmw__text">
+          <p class="title on-dark-muted">My role</p>
+          <h3 class="title on-dark">As founding designer, I helped establish the design system and led a comprehensive redesign across the Totalis ecosystem, bringing greater clarity, consistency, and confidence to complex financial interactions.</h3>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule rule--spaced">
+
+    <!-- Solutions -->
+    <section id="wizard" data-toc="Guided wizard" class="section section--after-rule">
+      <h2 class="heading">The Solutions</h2>
+
+      <div class="titleblock titleblock--wide">
+        <p class="eyebrow">1. Guided wizard</p>
+        <h3 class="title">From first leg to submission</h3>
+      </div>
+      <p class="body measure">Through a series of guided interactions, users learn how to add legs to a bet, place a wager, submit it, and review and accept a new quote.</p>
+
+      <figure class="carousel-figure">
+        <div class="carousel" tabindex="0" role="group" aria-label="The four steps of the guided wizard">
+          <div class="panel panel--midnight proto-slide proto-slide--flush"><img src="../assets/totalis/02.png" width="1441" height="901" alt="Step 1 of 4, Add legs: a tip pointing at the Yes and No buttons on a market" loading="lazy" draggable="false"></div>
+          <div class="panel panel--midnight proto-slide proto-slide--flush"><img src="../assets/totalis/03.png" width="1440" height="900" alt="Step 2 of 4, Set Wager and Submit: a tip beside the parlay slip" loading="lazy" draggable="false"></div>
+          <div class="panel panel--midnight proto-slide proto-slide--flush"><img src="../assets/totalis/04.png" width="1440" height="900" alt="Step 3 of 4, Accept Your Quote: a tip above a new quote with a countdown" loading="lazy" draggable="false"></div>
+          <div class="panel panel--midnight proto-slide proto-slide--flush"><img src="../assets/totalis/05.png" width="1440" height="900" alt="Step 4 of 4, You're ready: a tip over the portfolio with a won parlay" loading="lazy" draggable="false"></div>
+        </div>
+        <figcaption class="body caption">Four steps, from adding the first leg to tracking the result</figcaption>
+      </figure>
+    </section>
+
+    <section id="build" data-toc="Build parlays" class="section section--step">
+      <div class="titleblock titleblock--wide">
+        <p class="eyebrow">2. Build Parlays</p>
+        <h3 class="title">Create &amp; customize bets</h3>
+      </div>
+      <p class="body measure">Combine multiple event selections into a single parlay. Browse available events, add your picks, customize your wager amount, and submit your bet — all in one streamlined flow.</p>
+      <img class="plate plate--stacked" src="../assets/totalis/10.webp" width="1771" height="1140" alt="The Build Parlay screen with a bet amount being typed into the parlay slip, over an orange-to-blue gradient" loading="lazy">
+      <img class="plate" src="../assets/totalis/06.webp" width="1771" height="1140" alt="Three phones: a market's outcomes with multipliers, the home feed with suggested parlays, and the parlay slip with a bet amount" loading="lazy">
+    </section>
+
+    <section id="portfolio" data-toc="Portfolio" class="section section--step">
+      <div class="titleblock titleblock--wide">
+        <p class="eyebrow">3. Portfolio</p>
+        <h3 class="title">Tracking your performance</h3>
+      </div>
+      <p class="body measure">Keep track of your betting activity in one place. View your active positions, monitor portfolio performance, and revisit past bets through a detailed betting history. Easily stay up to date on your wagers, outcomes, and overall performance.</p>
+      <div class="grid grid--2 grid--tight">
+        <img class="plate" src="../assets/totalis/07.png" width="856" height="787" alt="The Market Maker Dashboard with total P&amp;L, win rate and a cumulative P&amp;L chart" loading="lazy">
+        <img class="plate" src="../assets/totalis/08.png" width="856" height="787" alt="A market detail sheet for how high Bitcoin will get in March, with one outcome added" loading="lazy">
+      </div>
+      <img class="plate" src="../assets/totalis/09.png" width="1752" height="844" alt="The Portfolio page with balance, profit and loss chart, and a list of positions" loading="lazy">
+    </section>
+
+    <hr class="rule rule--spaced">
+
+    <!-- Takeaways -->
+    <section id="takeaways" data-toc="Takeaways" class="section section--after-rule">
+      <p class="eyebrow eyebrow--soft">Key Takeaways</p>
+      <ul class="learned learned--rows">
+        <li>
+          <h4>Unlearning my design biases</h4>
+          <p class="body">I came into the project believing that good UX meant simplifying interfaces and showing users only what they needed. But designing for traders challenged that assumption. Experienced traders often want the opposite: more information, greater visibility, and the ability to take in the full picture at a glance. I learned that intuitive design isn’t always about removing complexity; it’s about presenting complexity in a way that empowers users.</p>
+        </li>
+        <li>
+          <h4>Understanding the nuances of trading behavior</h4>
+          <p class="body">Working alongside a designer with experience in sports betting and trading helped me better understand the behaviors and expectations of this audience. In a fast-moving environment where parlay values fluctuate in real time, even small changes in how information is communicated can have a significant impact. Whether displaying figures as absolute values or percentages, users need to immediately understand their potential returns, wins, and profits.</p>
+        </li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <img class="site-footer__bg" src="../assets/home/footer-bg.png" width="2048" height="912" alt="" loading="lazy">
+  <div class="site-footer__inner">
+    <div>
+      <ul class="site-footer__social">
+        <li><a href="https://www.instagram.com/giangtran_0901/" target="_blank" rel="noopener">INSTAGRAM</a></li>
+        <li><a href="https://www.linkedin.com/in/giang-tran0901/" target="_blank" rel="noopener">LINKEDIN</a></li>
+        <li><a href="https://x.com/giangtr0901" target="_blank" rel="noopener">TWITTER</a></li>
+      </ul>
+      <a class="pill" href="mailto:giangt.edu@gmail.com">Get in touch</a>
+    </div>
+    <div class="site-footer__cta">
+      <p class="site-footer__script">Got a vision?</p>
+      <p class="site-footer__connect">Let's connect!</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../site.js?v=2b525ae3" defer></script>
+</body>
+</html>

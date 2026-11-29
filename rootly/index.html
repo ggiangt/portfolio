@@ -15,8 +15,11 @@
       document.documentElement.classList.add('js-reveal');
     }
   </script>
-  <link rel="stylesheet" href="../site.css?v=f18c7867">
-  <link rel="stylesheet" href="../case.css?v=cf5dae7b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@300&display=swap">
+  <link rel="stylesheet" href="../site.css?v=9b1a20f6">
+  <link rel="stylesheet" href="../case.css?v=0b0dab3e">
 </head>
 <body class="case theme-rootly">
 
@@ -24,8 +27,8 @@
   <a class="nav__logo" href="../" aria-label="Giang Tran, home"><img src="../assets/home/logo.png" width="228" height="208" alt=""></a>
   <div class="nav__links" id="nav-links">
     <a href="../#works" aria-current="page">Case studies</a>
-    <a href="../about-me/">About</a>
     <a href="../playground/">Playground</a>
+    <a href="../about-me/">About</a>
     <a href="https://drive.google.com/file/d/1SyA3VrIay-27mWClztjOkhmCMgIzXOL6/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
     <a class="nav__mail" href="mailto:giangt.edu@gmail.com">Get in touch</a>
   </div>
@@ -49,7 +52,7 @@
   <div class="hero hero--cover">
     <div class="container">
       <div class="hero__frame">
-        <img src="../assets/rootly/01.png" width="2048" height="1009" alt="Rootly AI: the on-call schedule and incident views side by side">
+        <img fetchpriority="high" src="../assets/rootly/01.png" width="2048" height="1009" alt="Rootly AI: the on-call schedule and incident views side by side">
       </div>
     </div>
   </div>
@@ -58,20 +61,17 @@
 
     <!-- Overview -->
     <section id="overview" data-toc="Overview" class="section">
-      <div class="split split--aside">
-        <h2 class="heading">Overview</h2>
-        <div class="titleblock titleblock--fill">
-          <p class="eyebrow">TL; DR</p>
-          <h3 class="title">Rootly is an AI-native, enterprise-grade on-call and incident management platform</h3>
-          <p class="body">Rootly is loved by 100's of leading companies such as Cisco, NVIDIA, Figma, Squarespace, Canva, and more.</p>
-        </div>
+      <div class="titleblock titleblock--fill">
+        <p class="eyebrow">TL; DR</p>
+        <h3 class="title">Rootly is an AI-native, enterprise-grade on-call and incident management platform</h3>
+        <p class="body">Rootly is loved by 100's of leading companies such as Cisco, NVIDIA, Figma, Squarespace, Canva, and more.</p>
       </div>
 
-      <div class="titleblock titleblock--wide">
+      <div class="titleblock titleblock--wide titleblock--alt">
         <p class="eyebrow">The Challenge</p>
         <h3 class="title">Navigating Rootly as the first-ever and sole design intern</h3>
       </div>
-      <p class="body measure">Rootly's aggressive product velocity helped secure marquee enterprise customers, but rapid shipping introduced UX inconsistencies that created friction during competitive evaluations against mature incumbents like PagerDuty, Opsgenie and Incident.io.</p>
+      <p class="body body--ink">Rootly's aggressive product velocity helped secure marquee enterprise customers, but rapid shipping introduced UX inconsistencies that created friction during competitive evaluations against mature incumbents like PagerDuty, Opsgenie and Incident.io.</p>
     </section>
 
     <!-- Three tracks, as a bento -->
@@ -110,9 +110,9 @@
 
     <!-- Product -->
     <section id="product" data-toc="Product" class="section section--after-rule">
-      <h2 class="heading">Product</h2>
+      <h2 class="heading heading--pill">Product</h2>
 
-      <div class="titleblock">
+      <div class="titleblock titleblock--alt">
         <p class="eyebrow">Improving core platform features</p>
         <h3 class="title">Better view of many teams on-call schedules</h3>
       </div>
@@ -180,12 +180,12 @@
 
     <!-- Brand -->
     <section id="brand" data-toc="Brand" class="section section--after-rule">
-      <h2 class="heading">Brand</h2>
-      <div class="titleblock">
-        <p class="eyebrow">10x workflow for brand &amp; marketing</p>
+      <h2 class="heading heading--pill">Brand</h2>
+      <div class="titleblock titleblock--alt">
+        <p class="eyebrow eyebrow--berkeley">10x workflow for brand &amp; marketing</p>
         <h3 class="title">Building an AI-driven visual playbook</h3>
       </div>
-      <div class="body prose measure">
+      <div class="body body--ink prose">
         <p>The marketing team required a steady stream of visual assets, from social media posts, blog banners, and speaker cards to across multiple touchpoints. Initially, production was entirely manual and bottlenecked through a single designer (me), making the workflow unsustainable and impossible to scale as demand grew.</p>
         <p>I designed and implemented an AI-powered asset generation system that transformed our production process from dependency to autonomy. In parallel, I took ownership of various verticals in our first brand guideline, developing what became distinct sub-brand expressions.</p>
       </div>
@@ -246,6 +246,6 @@
   </div>
 </footer>
 
-<script src="../site.js?v=56c943f7" defer></script>
+<script src="../site.js?v=2b525ae3" defer></script>
 </body>
 </html>

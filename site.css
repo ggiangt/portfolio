@@ -21,6 +21,9 @@
 
 /* ---------- Brand tokens ---------- */
 :root {
+  /* Page paper: near-white with a fine grain on top. */
+  --page: #fefefe;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");
   --navy: #022161;
   --blue: #3373bd;
   --sky: #cae0fa;
@@ -231,38 +234,68 @@
   .nav.is-open .nav__toggle span:first-child { transform: rotate(45deg); }
   .nav.is-open .nav__toggle span:last-child { transform: rotate(-45deg); }
 
+  /* Open menu: a frosted sheet over the top half of the screen. The page
+     shows through it, blurred; the links sit in a column and "Get in touch"
+     is a wide pill at its foot. Tapping below it closes the menu. The logo
+     and the close button stay on top. */
   .nav__links {
     position: fixed;
-    top: 66px;
-    left: 12px;
-    right: 12px;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: max(440px, 50vh);
+    display: flex;
     flex-direction: column;
-    align-items: stretch;
-    gap: 0;
+    align-items: flex-start;
+    justify-content: center;
+    gap: clamp(28px, 6vh, 56px);
     margin: 0;
-    padding: 8px 20px;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, .94);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-    box-shadow: 0 18px 40px -18px rgba(2, 33, 97, .35);
-    color: var(--navy);
+    padding: 72px 24px 120px 38%;
+    background: rgba(240, 247, 255, .4);
+    -webkit-backdrop-filter: blur(26px) saturate(140%);
+    backdrop-filter: blur(26px) saturate(140%);
     opacity: 0;
     visibility: hidden;
-    transform: translateY(-6px);
-    transition: opacity .25s, transform .25s, visibility .25s;
+    transition: opacity .3s ease, visibility .3s;
   }
-  .nav.is-open .nav__links { opacity: 1; visibility: visible; transform: none; }
+  .nav.is-open .nav__links { opacity: 1; visibility: visible; }
   .nav.is-on-dark .nav__links,
   .nav.is-on-light .nav__links {
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-    background: rgba(255, 255, 255, .94);
-    box-shadow: 0 18px 40px -18px rgba(2, 33, 97, .35);
+    -webkit-backdrop-filter: blur(26px) saturate(140%);
+    backdrop-filter: blur(26px) saturate(140%);
+    background: rgba(240, 247, 255, .4);
+    box-shadow: none;
   }
-  .nav__links a { padding: 13px 0; font-size: 17px; opacity: 1; }
-  .nav__links .nav__mail { display: block; color: var(--blue); }
-  .nav__links a + a { border-top: 1px solid rgba(2, 33, 97, .1); }
+  .nav__links a {
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-weight: 400;
+    font-size: 22px;
+    letter-spacing: -.01em;
+    color: #5d6f93;
+    opacity: 1;
+    transform: translateY(8px);
+    transition: transform .4s cubic-bezier(.2, .7, .2, 1), opacity .3s;
+  }
+  .nav.is-open .nav__links a { transform: none; }
+  .nav__links a[aria-current="page"] { font-style: normal; color: var(--navy); }
+  .nav__links .nav__mail {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 28px;
+    display: grid;
+    place-items: center;
+    height: 64px;
+    border: 1.5px solid var(--navy);
+    border-radius: 999px;
+    font-family: var(--font-ui);
+    font-size: 20px;
+    color: var(--navy);
+  }
+  .nav.is-open .nav__logo,
+  .nav.is-open .nav__toggle { z-index: 2; translate: none; }
+  .nav.is-open .nav__toggle { color: var(--blue); }
+  html.menu-open { overflow: hidden; }
 
   .site-footer { padding: 96px 20px 66px; }
   .site-footer__inner { flex-direction: column-reverse; gap: 40px; }
@@ -331,6 +364,8 @@
     transform: translate(-6px, -50%);
     transition: clip-path .45s cubic-bezier(.2, .8, .2, 1), opacity .25s, transform .45s cubic-bezier(.2, .8, .2, 1);
   }
+  /* Over the dark footer the label turns white. */
+  .cursor-sparkle.is-light .cursor-sparkle__label { background: #fff; color: var(--navy); }
   .cursor-sparkle.is-project .cursor-sparkle__label {
     clip-path: inset(0 0 0 0 round 999px);
     opacity: 1;
@@ -339,4 +374,109 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .cursor-sparkle svg, .cursor-sparkle__label { transition: none; }
+}
+
+/* Lightbox: a clicked piece opens large over the page. */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 6vh 5vw;
+  background: rgba(6, 14, 40, .72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s, visibility .3s;
+}
+.lightbox.is-open { opacity: 1; visibility: visible; }
+.lightbox__figure {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  max-width: min(1100px, 100%);
+  margin: 0;
+  transform: scale(.94);
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1);
+}
+.lightbox.is-open .lightbox__figure { transform: none; }
+.lightbox__figure img,
+.lightbox__figure video {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 78vh;
+  border-radius: 10px;
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .6);
+}
+.lightbox__caption {
+  max-width: 60ch;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: center;
+  color: #fff;
+}
+.lightbox__close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+.lightbox__close:hover { background: rgba(255, 255, 255, .26); }
+.lightbox__nav {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+  cursor: pointer;
+}
+.lightbox__nav:hover { background: rgba(255, 255, 255, .26); }
+.lightbox__nav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.lightbox__nav--prev { left: 20px; }
+.lightbox__nav--next { right: 20px; }
+@media (max-width: 640px) {
+  .lightbox__nav { top: auto; bottom: 20px; margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lightbox, .lightbox__figure { transition: none; }
+}
+
+/* Page grain: sits under all content and fades out above the footer, so the
+   page meets the footer's white edge cleanly. site.js keeps --footer-h in
+   step with the footer's real height. */
+body { position: relative; }
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--grain);
+  background-size: 200px 200px;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--footer-h, 346px) - 320px), transparent calc(100% - var(--footer-h, 346px)));
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--footer-h, 346px) - 320px), transparent calc(100% - var(--footer-h, 346px)));
 }
